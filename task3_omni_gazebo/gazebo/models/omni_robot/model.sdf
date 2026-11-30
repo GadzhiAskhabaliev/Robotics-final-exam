@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="omni_robot">
+    <pose>0 0 0.05 0 0 0</pose>
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <mass>5</mass>
+        <inertia>
+          <ixx>0.05</ixx><iyy>0.05</iyy><izz>0.08</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="base_col">
+        <geometry><cylinder><radius>0.18</radius><length>0.08</length></cylinder></geometry>
+      </collision>
+      <visual name="base_vis">
+        <geometry><cylinder><radius>0.18</radius><length>0.08</length></cylinder></geometry>
+        <material><ambient>0.1 0.3 0.8 1</ambient><diffuse>0.1 0.3 0.8 1</diffuse></material>
+      </visual>
+      <visual name="nose">
+        <pose>0.16 0 0.02 0 0 0</pose>
+        <geometry><box><size>0.12 0.04 0.04</size></box></geometry>
+        <material><ambient>0.9 0.2 0.1 1</ambient><diffuse>0.9 0.2 0.1 1</diffuse></material>
+      </visual>
+    </link>
+    <!-- Holonomic motion from /cmd_vel (stands in for 3 omni wheels) -->
+    <plugin name="omni_planar" filename="libgazebo_ros_planar_move.so">
+      <ros><namespace>/</namespace></ros>
+      <command_topic>cmd_vel</command_topic>
+      <odometry_topic>odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <publish_rate>50</publish_rate>
+    </plugin>
+  </model>
+</sdf>
