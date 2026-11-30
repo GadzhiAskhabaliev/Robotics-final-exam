@@ -7,8 +7,9 @@ Gadzhi Askhabaliev — solutions for all three final-exam tasks.
 | 1 | [`task1_4dof_torques/`](task1_4dof_torques/) | Static forces / Jacobian — 4-DoF tip force → joint torques |
 | 2 | [`task2_ur3_dynamics/`](task2_ur3_dynamics/) | Manipulator dynamics — UR3 Newton–Euler (I = 0) |
 | 3 | [`task3_omni_gazebo/`](task3_omni_gazebo/) | Mobile robots — 3-wheel omni IK + Gazebo tracking |
+| 4 | [`task4_graph_slam/`](task4_graph_slam/) | Graph SLAM lecture notebook + Part 5 exam tasks |
 
-Each task folder includes the lecture PDF, exam brief image, code, and (for Task 3) trajectory / Gazebo plots.
+Each task folder includes the lecture PDF / notebook, exam brief where applicable, code, and plots.
 
 ## Quick run
 
@@ -24,6 +25,9 @@ cd task3_omni_gazebo && python3 trajectories.py
 
 # Task 3 Gazebo (ROS 2 Humble + Gazebo Classic)
 cd task3_omni_gazebo && bash run_gazebo.sh rectangle   # or circle / snake
+
+# Task 4 Graph SLAM notebook
+cd task4_graph_slam && jupyter notebook graph_slam_lecture_solved.ipynb
 ```
 
 ## Task 3 Gazebo results
