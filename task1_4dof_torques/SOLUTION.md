@@ -17,7 +17,13 @@ Let $s_i=\sin q_i$, $c_i=\cos q_i$, $q_{34}=q_3+q_4$, $s_{34}=\sin q_{34}$, $c_{
 ## Torques
 
 $$
-\tau=\begin{bmatrix}\tau_1\\ \tau_2\\ \tau_3\\ \tau_4\end{bmatrix}
+\tau =
+\begin{bmatrix}
+\tau_1 \\
+\tau_2 \\
+\tau_3 \\
+\tau_4
+\end{bmatrix}
 $$
 
 $$
@@ -47,49 +53,58 @@ $$
 
 ## Jacobian transpose (Task 1.2)
 
-$J^T$ is $4\times 6$. Rows below (each row goes down the page):
+$J^{T}$ is $4 \times 6$. Written row by row:
 
 **Row 1**
 
 $$
-\begin{aligned}
-&\big[-L_1 c_2 - L_2 s_2 c_{34}, \\
-&\quad -L_1 s_2 c_1 - L_2 s_1 s_{34} + L_2 c_1 c_2 c_{34}, \\
-&\quad 0,\ 0,\ 0,\ 1\big]
-\end{aligned}
+\begin{bmatrix}
+-L_1 c_2 - L_2 s_2 c_{34} &
+-L_1 s_2 c_1 - L_2 s_1 s_{34} + L_2 c_1 c_2 c_{34} &
+0 &
+0 &
+0 &
+1
+\end{bmatrix}
 $$
 
 **Row 2**
 
 $$
-\begin{aligned}
-&\big[L_1 s_1 s_2 - L_2(s_1 c_2 c_{34} + s_{34} c_1), \\
-&\quad 0, \\
-&\quad L_1 s_2 c_1 + L_2 s_1 s_{34} - L_2 c_1 c_2 c_{34}, \\
-&\quad 0,\ 1,\ 0\big]
-\end{aligned}
+\begin{bmatrix}
+L_1 s_1 s_2 - L_2(s_1 c_2 c_{34} + s_{34} c_1) &
+0 &
+L_1 s_2 c_1 + L_2 s_1 s_{34} - L_2 c_1 c_2 c_{34} &
+0 &
+1 &
+0
+\end{bmatrix}
 $$
 
 **Row 3**
 
 $$
-\begin{aligned}
-&\big[-(L_1 c_2 + L_2 s_2 c_{34}) c_1, \\
-&\quad -L_1 s_2 + L_2 c_2 c_{34}, \\
-&\quad (L_1 c_2 + L_2 s_2 c_{34}) s_1, \\
-&\quad s_1,\ 0,\ c_1\big]
-\end{aligned}
+\begin{bmatrix}
+-(L_1 c_2 + L_2 s_2 c_{34}) c_1 &
+-L_1 s_2 + L_2 c_2 c_{34} &
+(L_1 c_2 + L_2 s_2 c_{34}) s_1 &
+s_1 &
+0 &
+c_1
+\end{bmatrix}
 $$
 
 **Row 4**
 
 $$
-\begin{aligned}
-&\big[-L_2(s_1 c_{34} + s_{34} c_1 c_2), \\
-&\quad -L_2 s_2 s_{34}, \\
-&\quad L_2(s_1 s_{34} c_2 - c_1 c_{34}), \\
-&\quad -s_2 c_1,\ c_2,\ s_1 s_2\big]
-\end{aligned}
+\begin{bmatrix}
+-L_2(s_1 c_{34} + s_{34} c_1 c_2) &
+-L_2 s_2 s_{34} &
+L_2(s_1 s_{34} c_2 - c_1 c_{34}) &
+-s_2 c_1 &
+c_2 &
+s_1 s_2
+\end{bmatrix}
 $$
 
 ## Code
