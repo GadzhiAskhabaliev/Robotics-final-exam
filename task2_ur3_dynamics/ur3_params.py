@@ -1,4 +1,4 @@
-"""UR3 parameters from the exam Task 2 table (I = 0)."""
+"""UR3 parameters from the exam Task 2 table (Standard DH, I = 0)."""
 
 from __future__ import annotations
 

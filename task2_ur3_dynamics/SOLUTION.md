@@ -1,6 +1,7 @@
 # Task 2 — solution
 
-Method: lecture Newton–Euler (outward → inward). Exam table: inertia $I=0$, so rotational $N_i=0$.
+Method: lecture Newton–Euler (outward → inward).
+Exam table uses **Standard DH** columns $(a,d,\alpha)$; inertia $I=0$ so $N_i=0$.
 
 Lecture form: $\tau = M(q)\ddot{q} + V(q,\dot{q}) + G(q)$.
 With $\dot{q}=\ddot{q}=0$ and $I=0$ → only gravity: $\tau = G(q)$.
@@ -34,19 +35,19 @@ $$
 Static gravity torques $\tau = G(q)$ [N·m]:
 
 $$
-\tau_1 = -15.1267
+\tau_1 = 0
 $$
 
 $$
-\tau_2 = 0.7204
+\tau_2 = -15.0922
 $$
 
 $$
-\tau_3 = 2.3847
+\tau_3 = -6.9707
 $$
 
 $$
-\tau_4 = 0
+\tau_4 = -1.0812
 $$
 
 $$
@@ -60,9 +61,11 @@ $$
 Or as one vector:
 
 $$
-\tau = (-15.1267,\ 0.7204,\ 2.3847,\ 0,\ 0,\ 0)^{\top}
+\tau = (0,\ -15.0922,\ -6.9707,\ -1.0812,\ 0,\ 0)^{\top}
 $$
+
+Why $\tau_1 = 0$: joint 1 rotates about vertical $z_0$ (parallel to gravity), so gravity makes no torque on the base joint.
 
 ## Code
 
-`ur3_params.py` · `newton_euler.py` · `solve.py`
+`ur3_params.py` · `newton_euler.py` (Standard DH) · `solve.py`
