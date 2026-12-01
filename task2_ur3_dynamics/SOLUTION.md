@@ -2,8 +2,8 @@
 
 Method: lecture Newton–Euler (outward → inward). Exam table: inertia $I=0$, so rotational $N_i=0$.
 
-Lecture form: $\tau = M(q)\ddot q + V(q,\dot q) + G(q)$.
-With $\dot q=\ddot q=0$ and $I=0$ → only gravity: $\tau = G(q)$.
+Lecture form: $\tau = M(q)\ddot{q} + V(q,\dot{q}) + G(q)$.
+With $\dot{q}=\ddot{q}=0$ and $I=0$ → only gravity: $\tau = G(q)$.
 
 ## Parameters (exam table)
 
@@ -16,7 +16,7 @@ With $\dot q=\ddot q=0$ and $I=0$ → only gravity: $\tau = G(q)$.
 | 5 | $0$ | $0.08535$ | $-\pi/2$ | $0.80$ | $(0,\ 0,\ 0.01)$ | $0$ |
 | 6 | $0$ | $0.0819$ | $0$ | $0.35$ | $(0,\ 0,\ -0.02)$ | $0$ |
 
-Gravity in base: $g = (0, 0, -9.81)\text{ m/s}^2$.
+Gravity in base: $g = (0, 0, -9.81)\ \mathrm{m/s}^2$.
 
 ## Algorithm (lecture)
 
@@ -28,30 +28,39 @@ Gravity in base: $g = (0, 0, -9.81)\text{ m/s}^2$.
 Demo configuration (radians):
 
 $$
-q = \big(0,\ -\pi/4,\ \pi/3,\ -\pi/2,\ \pi/2,\ 0\big)
+q = (0,\ -\pi/4,\ \pi/3,\ -\pi/2,\ \pi/2,\ 0)
 $$
 
 Static gravity torques $\tau = G(q)$ [N·m]:
 
 $$
-\tau =
-\begin{bmatrix}
-\tau_1 \\
-\tau_2 \\
-\tau_3 \\
-\tau_4 \\
-\tau_5 \\
-\tau_6
-\end{bmatrix}
-=
-\begin{bmatrix}
--15.1267 \\
-0.7204 \\
-2.3847 \\
-0 \\
-0 \\
-0
-\end{bmatrix}
+\tau_1 = -15.1267
+$$
+
+$$
+\tau_2 = 0.7204
+$$
+
+$$
+\tau_3 = 2.3847
+$$
+
+$$
+\tau_4 = 0
+$$
+
+$$
+\tau_5 = 0
+$$
+
+$$
+\tau_6 = 0
+$$
+
+Or as one vector:
+
+$$
+\tau = (-15.1267,\ 0.7204,\ 2.3847,\ 0,\ 0,\ 0)^{\top}
 $$
 
 ## Code
