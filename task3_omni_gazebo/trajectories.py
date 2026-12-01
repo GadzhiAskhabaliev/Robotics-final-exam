@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Task 3: rectangle / circle / snake with tangent heading + lecture omni IK."""
+"""Task 3: rectangle / circle / snake, heading = path tangent, lecture omni IK."""
 
 from __future__ import annotations
 
@@ -35,18 +35,29 @@ def snake(n=400):
     return np.stack([x, y], axis=1)
 
 
+def _is_closed(path, tol=1e-6):
+    return float(np.linalg.norm(path[0] - path[-1])) < tol
+
+
+def path_deltas(path):
+    """Segment vectors; closed paths wrap, open paths repeat the last step."""
+    if _is_closed(path):
+        return np.diff(path, axis=0, append=path[:1])
+    d = np.diff(path, axis=0)
+    return np.vstack([d, d[-1]])
+
+
 def tangent_heading(path):
-    d = np.diff(path, axis=0, append=path[:1])
+    d = path_deltas(path)
     return np.arctan2(d[:, 1], d[:, 0])
 
 
 def world_twist(path, heading, dt=0.05):
-    d = np.diff(path, axis=0, append=path[:1])
+    d = path_deltas(path)
     vx_w, vy_w = d[:, 0] / dt, d[:, 1] / dt
-    dth = np.diff(heading, append=heading[0])
+    dth = np.diff(heading, append=heading[-1] if not _is_closed(path) else heading[0])
     dth = (dth + np.pi) % (2 * np.pi) - np.pi
     omega = dth / dt
-    # world → body (robot frame)
     c, s = np.cos(heading), np.sin(heading)
     vx_b = c * vx_w + s * vy_w
     vy_b = -s * vx_w + c * vy_w
@@ -82,7 +93,7 @@ def main():
             fig.savefig(out / f"{name}.png", dpi=140)
             plt.close(fig)
             print("wrote", out / f"{name}.png")
-        print(name, "n=", len(path), "wheel0=", np.round(wheels[0], 3))
+        print(name, "n=", len(path), "closed=", _is_closed(path), "wheel0=", np.round(wheels[0], 3))
 
 
 if __name__ == "__main__":

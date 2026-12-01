@@ -6,10 +6,10 @@ Gadzhi Askhabaliev — solutions for all three final-exam tasks.
 |------|--------|-------|
 | 1 | [`task1_4dof_torques/`](task1_4dof_torques/) | 4-DoF static torques (lecture propagation) — see `SOLUTION.md` |
 | 2 | [`task2_ur3_dynamics/`](task2_ur3_dynamics/) | UR3 Newton–Euler dynamics (I = 0) — see `SOLUTION.md` |
-| 3 | [`task3_omni_gazebo/`](task3_omni_gazebo/) | Mobile robots — 3-wheel omni IK + Gazebo tracking |
+| 3 | [`task3_omni_gazebo/`](task3_omni_gazebo/) | Omni IK/FK + Gazebo trajectories — see `SOLUTION.md` |
 | 4 | [`task4_graph_slam/`](task4_graph_slam/) | Graph SLAM lecture notebook + Part 5 exam tasks |
 
-Task folders 1–2: code + `SOLUTION.md`. Task 3: code + Gazebo plots. Task 4: notebook.
+Tasks 1–3: code + `SOLUTION.md`. Task 4: notebook.
 
 ## Quick run
 
