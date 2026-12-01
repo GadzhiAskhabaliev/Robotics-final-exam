@@ -2,7 +2,7 @@
 
 Method: lecture force propagation (tip → base).
 
-Let $s_i=\sin q_i$, $c_i=\cos q_i$, $q_{34}=q_3+q_4$, $s_{34}=\sin q_{34}$, $c_{34}=\cos q_{34}$.
+Let $c_i=\cos q_i$, $s_i=\sin q_i$, $c_{34}=\cos(q_3+q_4)$, $s_{34}=\sin(q_3+q_4)$.
 
 ## DH
 
@@ -27,20 +27,11 @@ $$
 $$
 
 $$
-\begin{aligned}
-\tau_1
-&= \Big( L_2 f_y\, s_2
-+ \big( L_1 f_x\, s_{34} + L_1 f_y\, c_{34} - L_2 f_z\, s_{34} \big) c_2 \Big) s_1 \\
-&\quad + \big( -L_1 f_x\, c_{34} + L_1 f_y\, s_{34} + L_2 f_z\, c_{34} \big) c_1
-\end{aligned}
+\tau_1 = \big( L_2 f_y\, s_2 + (L_1 f_x\, s_{34} + L_1 f_y\, c_{34} - L_2 f_z\, s_{34})\, c_2 \big) s_1 + (-L_1 f_x\, c_{34} + L_1 f_y\, s_{34} + L_2 f_z\, c_{34})\, c_1
 $$
 
 $$
-\begin{aligned}
-\tau_2
-&= L_2 f_y\, c_2
-- \big( L_1 f_x\, s_{34} + L_1 f_y\, c_{34} - L_2 f_z\, s_{34} \big) s_2
-\end{aligned}
+\tau_2 = L_2 f_y\, c_2 - (L_1 f_x\, s_{34} + L_1 f_y\, c_{34} - L_2 f_z\, s_{34})\, s_2
 $$
 
 $$
