@@ -5,22 +5,29 @@ Gazebo: closed-loop tracking on `/odom` → `/cmd_vel`.
 
 ## Lecture kinematics
 
-Body twist $(V_x, V_y, \omega)$ → wheel linear speeds, then $\omega_i = v_i / R$:
+Body twist $(V_x, V_y, \omega)$ → wheel linear speeds $v_1,v_2,v_3$, then $\omega_i = v_i / R$.
 
 $$
-\begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix}
-=
-\begin{bmatrix}
-\cos(\pi/6) & -\cos(\pi/3) & -l \\
-0 & 1 & -l \\
--\cos(\pi/6) & -\cos(\pi/3) & -l
-\end{bmatrix}
-\begin{bmatrix} V_x \\ V_y \\ \omega \end{bmatrix}
+v = J\,u,\qquad u=(V_x,\ V_y,\ \omega)^{\top},\qquad v=(v_1,\ v_2,\ v_3)^{\top}
+$$
+
+Lecture matrix $J$ (rows = wheels):
+
+$$
+\text{row }1:\ (\cos(\pi/6),\ -\cos(\pi/3),\ -l)
+$$
+
+$$
+\text{row }2:\ (0,\ 1,\ -l)
+$$
+
+$$
+\text{row }3:\ (-\cos(\pi/6),\ -\cos(\pi/3),\ -l)
 $$
 
 Lecture numbers: $R = 0.027$ m, $l = 0.1719$ m.
 
-Check: $(V_x,V_y,\omega)=(1,0,0)$ → wheel rates $(32.075,\ 0,\ -32.075)$.
+Check: $(V_x, V_y, \omega)=(1,\ 0,\ 0)$ → wheel rates $(32.075,\ 0,\ -32.075)$.
 
 Forward kinematics = inverse of that map. World velocity = rotate body twist by robot yaw $\theta$.
 
