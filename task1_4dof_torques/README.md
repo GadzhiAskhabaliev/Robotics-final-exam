@@ -48,3 +48,7 @@ python3 solve.py
 | `solve.py` | prints DH, `Jᵀ`, both τ |
 | `Robotics_13_Static_Forces_Jacobian_2026.pdf` | lecture |
 | `lecture_p21.png` | exam task figure |
+
+## Defense result (no live run)
+
+Open [`results_lecture.md`](results_lecture.md) — DH table + lecture-method torques with rendered math.
