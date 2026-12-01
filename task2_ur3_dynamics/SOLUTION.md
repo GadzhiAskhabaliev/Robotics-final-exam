@@ -2,7 +2,7 @@
 
 Method: lecture Newton–Euler (outward → inward). Exam table: inertia $I=0$, so rotational $N_i=0$.
 
-Lecture form: $\tau = M(q)\ddot q + V(q,\dot q) + G(q)$.  
+Lecture form: $\tau = M(q)\ddot q + V(q,\dot q) + G(q)$.
 With $\dot q=\ddot q=0$ and $I=0$ → only gravity: $\tau = G(q)$.
 
 ## Parameters (exam table)
@@ -16,12 +16,12 @@ With $\dot q=\ddot q=0$ and $I=0$ → only gravity: $\tau = G(q)$.
 | 5 | $0$ | $0.08535$ | $-\pi/2$ | $0.80$ | $(0,\ 0,\ 0.01)$ | $0$ |
 | 6 | $0$ | $0.0819$ | $0$ | $0.35$ | $(0,\ 0,\ -0.02)$ | $0$ |
 
-Gravity in base: $g=(0,\ 0,\ -9.81)$ m/s$^2$.
+Gravity in base: $g = (0, 0, -9.81)\text{ m/s}^2$.
 
 ## Algorithm (lecture)
 
-1. **Outward** (base → tip): angular velocity/acceleration, linear acceleration, CoM acceleration, $F_i = m_i \dot v_{c,i}$, $N_i=0$.
-2. **Inward** (tip → base): force/moment recursion, $\tau_i = n_i \cdot \hat z$.
+1. **Outward** (base → tip): angular velocity/acceleration, linear acceleration, CoM acceleration, $F_i = m_i \dot{v}_{c,i}$, $N_i=0$.
+2. **Inward** (tip → base): force/moment recursion, $\tau_i = n_i \cdot \hat{z}$.
 
 ## Result
 
@@ -31,7 +31,7 @@ $$
 q = \big(0,\ -\pi/4,\ \pi/3,\ -\pi/2,\ \pi/2,\ 0\big)
 $$
 
-Static gravity torques $\tau=G(q)$ [N·m]:
+Static gravity torques $\tau = G(q)$ [N·m]:
 
 $$
 \tau =
