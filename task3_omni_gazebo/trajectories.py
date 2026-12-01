@@ -64,6 +64,54 @@ def world_twist(path, heading, dt=0.05):
     return vx_b, vy_b, omega
 
 
+
+def save_gif(name, path, out_dir, n_frames=80, fps=20):
+    """Animate robot (triangle) along path with tangent heading."""
+    if plt is None:
+        return
+    from matplotlib.animation import FuncAnimation, PillowWriter
+
+    th = tangent_heading(path)
+    idx = np.linspace(0, len(path) - 1, n_frames).astype(int)
+    fig, ax = plt.subplots(figsize=(5, 5))
+    ax.plot(path[:, 0], path[:, 1], "r--", lw=1.5, alpha=0.7, label="path")
+    ax.set_aspect("equal")
+    ax.grid(True)
+    ax.set_title(f"{name} animation")
+    ax.legend(loc="best")
+    pad = 0.15
+    ax.set_xlim(path[:, 0].min() - pad, path[:, 0].max() + pad)
+    ax.set_ylim(path[:, 1].min() - pad, path[:, 1].max() + pad)
+
+    robot, = ax.plot([], [], "b-", lw=2)
+    trail, = ax.plot([], [], "g-", lw=1.2, alpha=0.8)
+    xs, ys = [], []
+    size = 0.12
+
+    def triangle(x, y, yaw):
+        pts = np.array([[size, 0.0], [-0.6 * size, 0.5 * size], [-0.6 * size, -0.5 * size], [size, 0.0]])
+        c, s = np.cos(yaw), np.sin(yaw)
+        R = np.array([[c, -s], [s, c]])
+        w = (R @ pts.T).T + np.array([x, y])
+        return w[:, 0], w[:, 1]
+
+    def update(frame):
+        i = idx[frame]
+        x, y, yaw = path[i, 0], path[i, 1], th[i]
+        tx, ty = triangle(x, y, yaw)
+        robot.set_data(tx, ty)
+        xs.append(x)
+        ys.append(y)
+        trail.set_data(xs, ys)
+        return robot, trail
+
+    anim = FuncAnimation(fig, update, frames=n_frames, interval=1000 / fps, blit=True)
+    dest = out_dir / f"{name}.gif"
+    anim.save(dest, writer=PillowWriter(fps=fps))
+    plt.close(fig)
+    print("wrote", dest)
+
+
 def main():
     out = Path(__file__).resolve().parent / "frames"
     out.mkdir(exist_ok=True)
@@ -93,6 +141,7 @@ def main():
             fig.savefig(out / f"{name}.png", dpi=140)
             plt.close(fig)
             print("wrote", out / f"{name}.png")
+        save_gif(name, path, out)
         print(name, "n=", len(path), "closed=", _is_closed(path), "wheel0=", np.round(wheels[0], 3))
 
 

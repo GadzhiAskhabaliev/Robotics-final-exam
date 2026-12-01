@@ -1,7 +1,7 @@
 # Task 3 — solution
 
 3-wheel omni-robot: lecture IK/FK + trajectories with heading = path tangent.
-Gazebo: closed-loop tracking on `/odom` → `/cmd_vel`.
+**Animate the motion** (GIFs below + Gazebo live run).
 
 ## Lecture kinematics
 
@@ -31,32 +31,35 @@ Check: $(V_x, V_y, \omega)=(1,\ 0,\ 0)$ → wheel rates $(32.075,\ 0,\ -32.075)$
 
 Forward kinematics = inverse of that map. World velocity = rotate body twist by robot yaw $\theta$.
 
-## Trajectories
+## Animations
 
-Heading always follows the path tangent.
+Blue triangle = robot; tip = heading (path tangent). Green = trail.
 
-| name | shape |
-|------|--------|
-| rectangle | unit square $[0,1]^2$ |
-| circle | radius $2$, center $0$ |
-| snake | $y = 0.5\sin(\pi x)$, $x\in[0,4]$ |
+### Rectangle
 
-Offline plots: `frames/rectangle.png`, `circle.png`, `snake.png`.
+![rectangle animation](frames/rectangle.gif)
 
-## Gazebo results
+### Circle
 
-Closed-loop carrot tracker (`gazebo_run.py`). Mean track error:
+![circle animation](frames/circle.gif)
 
-| trajectory | mean error |
-|------------|------------|
-| rectangle | $\approx 3.2$ cm |
-| circle | $\approx 3.5$ cm |
-| snake | $\approx 3.8$ cm |
+### Snake
 
-Plots: `frames/gazebo_rectangle.png`, `gazebo_circle.png`, `gazebo_snake.png`.
+![snake animation](frames/snake.gif)
+
+## Gazebo
+
+Live animation in simulator:
+
+```bash
+bash run_gazebo.sh rectangle   # or circle | snake
+```
+
+Closed-loop tracking mean error ≈ 3.2 / 3.5 / 3.8 cm.  
+Result plots: `frames/gazebo_rectangle.png`, `gazebo_circle.png`, `gazebo_snake.png`.
 
 ## Code
 
 - `omni_kinematics.py` — IK / FK
-- `trajectories.py` — paths + offline plots
-- `gazebo_run.py` / `run_gazebo.sh` — Gazebo tracking
+- `trajectories.py` — paths, PNG + **GIF animation**
+- `gazebo_run.py` / `run_gazebo.sh` — Gazebo motion
