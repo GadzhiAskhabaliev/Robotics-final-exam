@@ -1,13 +1,11 @@
-"""UR3 parameters from the final-exam Task 2 slide."""
+"""UR3 parameters from the exam Task 2 table (I = 0)."""
 
 from __future__ import annotations
 
 import numpy as np
 
-# Slide columns: a [m], d [m], alpha [rad]  (classic-style listing per joint)
-# Mass [kg], CoM in link frame [m], inertia given as 0 on the slide.
+# a [m], d [m], alpha [rad], mass [kg], CoM [m] in link frame
 DH = [
-    # a, d, alpha, mass, com_xyz
     (0.0, 0.1519, np.pi / 2, 2.0, np.array([0.0, -0.02, 0.0])),
     (-0.24365, 0.0, 0.0, 3.42, np.array([0.13, 0.0, 0.1157])),
     (-0.21325, 0.0, 0.0, 1.26, np.array([0.05, 0.0, 0.0238])),
@@ -16,4 +14,4 @@ DH = [
     (0.0, 0.0819, 0.0, 0.35, np.array([0.0, 0.0, -0.02])),
 ]
 
-G = np.array([0.0, 0.0, -9.81])  # gravity in base frame
+G = np.array([0.0, 0.0, -9.81])
