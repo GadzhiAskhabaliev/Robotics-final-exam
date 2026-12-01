@@ -1,18 +1,22 @@
-"""4-DoF exam arm — modified DH (same convention as the lecture / midterm).
+"""4-DoF exam arm — modified DH (Craig / lecture).
 
 Lecture table form:  i | α_{i-1} | a_{i-1} | d_i | θ_i
 
-Figure (brief / lecture p.21): hanging 4R arm, lengths L1 (column J2→J4),
-L2 (J4→tip). Frame 5 is the tool frame where ⁵F is applied; ⁵N = 0.
+Figure (brief): hanging 4R arm.
+  - J1 about vertical z0
+  - J2 about horizontal z1  → α0 = ±π/2  (axes MUST be perpendicular)
+  - J3 about the vertical column (z2)
+  - J4 about horizontal z3 at the bottom of L1
+  - Tool frame {5}: same orientation as {4} (⁴R5 = I), tip offset L2 along x4
 
-DH assignment from the drawn frames (joint axes = z of the proximal frame):
+Corrected table (old bug: α0 = 0 made z0 ∥ z1, so τ1 ≡ τ2):
 
-  i | α_{i-1} | a_{i-1} | d_i | θ_i
-  1 | 0       | 0       | 0   | q1
-  2 | -π/2    | 0       | 0   | q2
-  3 |  π/2    | 0       | L1  | q3
-  4 | -π/2    | 0       | 0   | q4
-  5 | 0       | 0       | L2  | 0     ← fixed tool frame
+  i | a_{i-1} | α_{i-1} | d_i | θ_i
+  1 | 0       | -π/2    | 0   | q1
+  2 | 0       |  π/2    | 0   | q2
+  3 | 0       | -π/2    | L1  | q3
+  4 | 0       |  0      | 0   | q4
+  5 | L2      |  0      | 0   | 0     ← fixed tool (a5 = L2)
 
 If the professor publishes an official table, replace `dh_rows()` only.
 """
@@ -34,12 +38,12 @@ def dh_rows(q, L):
     L1, L2 = L
     joints = [
         # a_{i-1}, alpha_{i-1}, d_i, theta_i
-        (0, 0, 0, q1),
-        (0, -sp.pi / 2, 0, q2),
-        (0, sp.pi / 2, L1, q3),
-        (0, -sp.pi / 2, 0, q4),
+        (0, -sp.pi / 2, 0, q1),
+        (0, sp.pi / 2, 0, q2),
+        (0, -sp.pi / 2, L1, q3),
+        (0, 0, 0, q4),
     ]
-    tool = (0, 0, L2, 0)
+    tool = (L2, 0, 0, 0)  # ⁴R5 = I, tip offset along x
     return joints, tool
 
 

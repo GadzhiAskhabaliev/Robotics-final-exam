@@ -54,7 +54,7 @@ def main():
         L[0]: sp.Rational(2, 5),
         L[1]: sp.Rational(1, 5),
         force[0]: 10,
-        force[1]: 0,
+        force[1]: 3,
         force[2]: -5,
     }
     print("\n=== numeric τ (propagation) ===")

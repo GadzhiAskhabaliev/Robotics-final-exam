@@ -51,4 +51,6 @@ python3 solve.py
 
 ## Defense result (no live run)
 
-Open [`results_lecture.md`](results_lecture.md) — DH table + lecture-method torques with rendered math.
+Open [`results_lecture.md`](results_lecture.md) — corrected DH, lecture torques, and $J^{T}$ with rendered math.
+
+Note: an earlier DH had $\alpha_0=0$ (parallel axes 1–2 → $\tau_1=\tau_2$). That is fixed in `dh.py`.
