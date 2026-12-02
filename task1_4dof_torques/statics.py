@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sympy as sp
 
-from dh import link_transforms
+from dh import link_transforms, symbols_robot
 
 
 def force_propagation(q, L, force):
@@ -26,3 +26,10 @@ def force_propagation(q, L, force):
         f, n = f_prev, n_prev
 
     return sp.Matrix([taus[1], taus[2], taus[3], taus[4]])
+
+
+def jacobian_transpose(q, L):
+    """J^T from virtual work: tau = J^T f  →  extract coeff matrix via sympy."""
+    _, _, force = symbols_robot()
+    tau = force_propagation(q, L, force)
+    return sp.simplify(tau.jacobian(list(force)))

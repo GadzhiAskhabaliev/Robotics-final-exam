@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Task 1 — lecture force propagation only."""
+"""Task 1 — lecture force propagation + J^T from tau."""
 
 from __future__ import annotations
 
 import sympy as sp
 
 from dh import dh_rows, symbols_robot
-from statics import force_propagation
+from statics import force_propagation, jacobian_transpose
 
 
 def main():
@@ -21,6 +21,10 @@ def main():
     tau = force_propagation(q, L, force)
     print("\ntau (lecture propagation)")
     sp.pprint(tau)
+
+    JT = jacobian_transpose(q, L)
+    print("\nJ^T = d(tau)/d(force)  [4x3, tip force → joint torques]")
+    sp.pprint(JT)
 
 
 if __name__ == "__main__":
