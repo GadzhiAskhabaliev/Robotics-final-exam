@@ -90,7 +90,7 @@ def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
         )
     renderer.close()
     dest = OUT / f"mujoco_{name}.gif"
-    imageio.mimsave(dest, frames, duration=0.06, loop=0)
+    imageio.mimsave(dest, frames, duration=0.04, loop=0)
     view = OUT / f"mujoco_{name}_view.png"
     imageio.imwrite(view, frames[-1])
     print(f"{name}: max |EE error| {max(errs)*1000:.1f} mm  saved {dest}")

@@ -144,16 +144,21 @@ def triangle_2d(n: int = 150, side: float = 0.020, z: float = -0.115) -> np.ndar
 
 
 def helix_3d(
-    n: int = 160,
-    radius: float = 0.006,
-    z0: float = -0.124,
-    z1: float = -0.106,
-    turns: float = 2.0,
+    n: int = 180,
+    radius: float = 0.004,
+    z0: float = -0.122,
+    z1: float = -0.114,
+    turns: float = 1.5,
 ) -> np.ndarray:
-    """One spatial path inside Mechanism-1 workspace (exam 4.3)."""
+    """One spatial path inside Mechanism-1 workspace (exam 4.3).
+
+    The path goes up and back down the same curve, so a looping GIF
+    does not snap the arms from the end pose to the start.
+    """
     t = np.linspace(0.0, 2 * math.pi * turns, n)
     z = np.linspace(z0, z1, n)
-    return np.column_stack([radius * np.cos(t), radius * np.sin(t), z])
+    up = np.column_stack([radius * np.cos(t), radius * np.sin(t), z])
+    return np.vstack([up, up[-2::-1]])
 
 
 def validate_path(path: np.ndarray) -> np.ndarray:
