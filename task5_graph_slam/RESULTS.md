@@ -1,34 +1,49 @@
 # Task 5 — Graph SLAM (defense sheet)
 
-Open notebook: `graph_slam_lecture_solved.ipynb` → scroll to **Part 5**.
+Open notebook: `graph_slam_lecture_solved.ipynb`.
 
-| Cell | What |
-|------|------|
-| Part 5 exam text | original assignment |
-| **Part 5 solutions** | short explanation of what we did |
+| Where | What |
+|-------|------|
+| Part 3–4 cells | initial → no LC → with LC |
+| Part 5 solutions markdown | short what/why |
 | next code cell | **5.1 custom graph** |
 | last code cell | **5.2 bearing-only** |
 
-Plots also in `frames/part5_custom_graph.png`, `frames/part5_bearing_only.png`.
+Plots: `frames/with_loop_closures.png`, `part5_custom_graph.png`, `part5_bearing_only.png`.
+
+## Numbers from the run
+
+**Loop closures help (Parts 3–4)**
+
+| | ATE [m] | lm RMSE [m] |
+|--|---------|-------------|
+| initial (raw odometry) | 1.056 | 1.070 |
+| no loop closure | 0.165 | 0.180 |
+| with loop closure | **0.086** | **0.109** |
+
+**Part 5.1 — custom graph** (more loops + landmark rings)
+
+| | ATE | lm RMSE | iters |
+|--|-----|---------|-------|
+| vanilla + LC | 0.086 | 0.109 | 10 |
+| custom | 0.086 | **0.099** | 10 |
+
+**Part 5.2 — bearing-only** (angle only, no distance)
+
+| | ATE | lm RMSE | scale |
+|--|-----|---------|-------|
+| range-bearing + LC | 0.086 | 0.109 | 1.00 |
+| bearing-only + LC | 0.078 | **0.472** | 0.97 |
 
 ## One-line ideas
 
 - **Odometry** = path from wheels (noisy).
 - **Graph SLAM** = fix path + map together using constraints (edges).
-- **5.1** = more edges (dense loops + landmark rings) → map a bit better.
-- **5.2** = only angle to landmarks (no distance) → landmarks/scale worse.
-
-## Numbers
-
-| | ATE | lm RMSE | note |
-|--|-----|---------|------|
-| vanilla + LC | 0.086 | 0.109 | Part 4 baseline |
-| custom graph | 0.086 | **0.099** | 5.1 |
-| bearing-only | 0.078 | **0.472** | 5.2, scale≈0.97 |
+- **Loop closures** = “I came back here” → big drop in ATE.
+- **5.1** = more edges → landmarks a bit better.
+- **5.2** = only angle to landmarks → landmarks much worse.
 
 ## If professor opens the code
 
-Point to comments at top of each Part 5 cell:
-
 1. Custom = same LM, **new edges only** (`edges_loop_dense`, `edges_ll`).
-2. Bearing-only = `res_bo` / `jac_bo` (angle only); soft landmark prior = weak scale without range.
+2. Bearing-only = `res_bo` / `jac_bo` (angle only); soft landmark prior because distance is missing.

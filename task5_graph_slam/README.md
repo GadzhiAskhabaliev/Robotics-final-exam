@@ -29,10 +29,16 @@ Needs: `numpy`, `matplotlib`, `scipy`.
 1. **Custom graph** — denser spatial loop closures + landmark–landmark ring edges on each blob; compare ATE / lm RMSE / iterations / cost vs vanilla.
 2. **Bearing-only** — range-bearing → bearing-only factors; landmarks at nominal depth; compare ATE, lm RMSE, and map scale ratio.
 
-## Artifacts for defense
+## Results (from the run)
 
-See **`RESULTS.md`** (numbers + what to say) and `frames/`:
+See **`RESULTS.md`** for the full tables. Short version:
 
-- `with_loop_closures.png`
-- `part5_custom_graph.png`
-- `part5_bearing_only.png`
+| | ATE [m] | lm RMSE [m] |
+|--|---------|-------------|
+| initial | 1.056 | 1.070 |
+| no LC | 0.165 | 0.180 |
+| with LC | **0.086** | **0.109** |
+| custom graph (5.1) | 0.086 | **0.099** |
+| bearing-only (5.2) | 0.078 | **0.472** |
+
+Plots: `frames/with_loop_closures.png`, `part5_custom_graph.png`, `part5_bearing_only.png`.
