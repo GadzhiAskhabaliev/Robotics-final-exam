@@ -1,104 +1,124 @@
 #!/usr/bin/env python3
-"""Animate UR3 moving from home to the Task 2 demo pose (stick FK)."""
+"""Animate real UR3 mesh (MuJoCo) from home → Task 2 demo pose."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+import imageio.v2 as imageio
+import mujoco
 import numpy as np
-from matplotlib.animation import FuncAnimation, PillowWriter
-from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+from PIL import Image, ImageDraw, ImageFont
 
 from newton_euler import adjacent_transforms, newton_euler
 
 ROOT = Path(__file__).resolve().parent
 FRAMES = ROOT / "frames"
 
-# Same demo configuration as solve.py / SOLUTION.md
 Q_HOME = np.zeros(6)
 Q_DEMO = np.array([0.0, -np.pi / 4, np.pi / 3, -np.pi / 2, np.pi / 2, 0.0])
+JOINTS = [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint",
+]
 
 
-def fk_joints(q: np.ndarray) -> np.ndarray:
-    """Base + 6 joint origins in world frame, shape (7, 3)."""
+def fk_tip(q: np.ndarray) -> np.ndarray:
     T = np.eye(4)
-    pts = [T[:3, 3].copy()]
     for A in adjacent_transforms(q):
         T = T @ A
-        pts.append(T[:3, 3].copy())
-    return np.asarray(pts)
+    return T
+
+
+def quat_from_matrix(R: np.ndarray) -> np.ndarray:
+    t = np.trace(R)
+    if t > 0:
+        s = np.sqrt(t + 1.0) * 2.0
+        q = np.array(
+            [0.25 * s, (R[2, 1] - R[1, 2]) / s, (R[0, 2] - R[2, 0]) / s, (R[1, 0] - R[0, 1]) / s]
+        )
+    else:
+        i = int(np.argmax(np.diag(R)))
+        j, k = (i + 1) % 3, (i + 2) % 3
+        s = np.sqrt(1.0 + R[i, i] - R[j, j] - R[k, k]) * 2.0
+        q = np.zeros(4)
+        q[0] = (R[k, j] - R[j, k]) / s
+        q[i + 1] = 0.25 * s
+        q[j + 1] = (R[i, j] + R[j, i]) / s
+        q[k + 1] = (R[i, k] + R[k, i]) / s
+    return q / np.linalg.norm(q)
+
+
+def set_pose(model, data, q: np.ndarray) -> None:
+    for name, value in zip(JOINTS, q):
+        data.qpos[model.joint(name).qposadr] = float(value)
+    tip = fk_tip(q)
+    if model.nmocap > 0:
+        data.mocap_pos[0] = tip[:3, 3]
+        data.mocap_quat[0] = quat_from_matrix(tip[:3, :3])
+    mujoco.mj_forward(model, data)
+
+
+def interpolate_qs(q0, q1, n=64):
+    q0 = np.asarray(q0, float)
+    q1 = np.asarray(q1, float)
+    d = (q1 - q0 + np.pi) % (2 * np.pi) - np.pi
+    s = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0, 1, n))
+    return [q0 + a * d for a in s]
+
+
+def annotate(rgb: np.ndarray, text: str) -> np.ndarray:
+    img = Image.fromarray(rgb)
+    draw = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 18)
+        font_s = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 15)
+    except Exception:
+        font = ImageFont.load_default()
+        font_s = font
+    draw.rectangle((8, 8, 632, 78), fill=(255, 255, 255, 220))
+    draw.text((16, 14), "Task 2 — UR3 real mesh → demo pose", fill=(20, 20, 20), font=font)
+    draw.text((16, 42), text, fill=(40, 40, 40), font=font_s)
+    return np.asarray(img)
 
 
 def main():
     FRAMES.mkdir(exist_ok=True)
-    n = 48
-    alphas = np.linspace(0.0, 1.0, n)
-    # ease-in-out
-    s = 0.5 - 0.5 * np.cos(np.pi * alphas)
-    qs = (1.0 - s)[:, None] * Q_HOME + s[:, None] * Q_DEMO
+    tau = newton_euler(Q_DEMO)
+    tau_txt = "[" + ", ".join(f"{t:.2f}" for t in tau) + "] N·m"
 
-    tau_final = newton_euler(Q_DEMO)
+    model = mujoco.MjModel.from_xml_path(str(ROOT / "model" / "scene.xml"))
+    data = mujoco.MjData(model)
+    renderer = mujoco.Renderer(model, height=480, width=640)
+    cam = mujoco.MjvCamera()
+    cam.lookat[:] = [0.0, -0.05, 0.28]
+    cam.distance = 1.55
+    cam.azimuth = 135
+    cam.elevation = -20
 
-    fig = plt.figure(figsize=(7, 6))
-    ax = fig.add_subplot(111, projection="3d")
-    (line,) = ax.plot([], [], [], "o-", color="#1f4e79", lw=3, ms=6)
-    (tip,) = ax.plot([], [], [], "o", color="#c0392b", ms=8)
-    title = ax.set_title("")
+    frames = []
+    qs = interpolate_qs(Q_HOME, Q_DEMO, n=64)
+    for i, q in enumerate(qs):
+        set_pose(model, data, q)
+        renderer.update_scene(data, camera=cam)
+        pct = 100.0 * i / (len(qs) - 1)
+        label = f"{pct:.0f}%   τ(demo) = {tau_txt}"
+        frames.append(annotate(renderer.render().copy(), label))
 
-    lim = 0.55
-    ax.set_xlim(-lim, lim)
-    ax.set_ylim(-lim, lim)
-    ax.set_zlim(0.0, 0.7)
-    ax.set_xlabel("x [m]")
-    ax.set_ylabel("y [m]")
-    ax.set_zlabel("z [m]")
-    ax.view_init(elev=22, azim=-60)
+    # hold final pose
+    frames.extend([frames[-1]] * 16)
 
-    def update(i):
-        P = fk_joints(qs[i])
-        line.set_data(P[:, 0], P[:, 1])
-        line.set_3d_properties(P[:, 2])
-        tip.set_data([P[-1, 0]], [P[-1, 1]])
-        tip.set_3d_properties([P[-1, 2]])
-        pct = 100.0 * s[i]
-        title.set_text(
-            f"UR3 → demo pose  ({pct:.0f}%)\n"
-            f"q=[{', '.join(f'{v:.2f}' for v in qs[i])}]\n"
-            f"τ final = [{', '.join(f'{t:.2f}' for t in tau_final)}] N·m"
-        )
-        return line, tip, title
-
-    anim = FuncAnimation(fig, update, frames=n, interval=60, blit=False)
-    out = FRAMES / "ur3_to_demo_pose.gif"
-    anim.save(out, writer=PillowWriter(fps=16))
-    plt.close(fig)
-
-    # also save final still
-    P = fk_joints(Q_DEMO)
-    fig = plt.figure(figsize=(7, 6))
-    ax = fig.add_subplot(111, projection="3d")
-    ax.plot(P[:, 0], P[:, 1], P[:, 2], "o-", color="#1f4e79", lw=3, ms=6)
-    ax.plot([P[-1, 0]], [P[-1, 1]], [P[-1, 2]], "o", color="#c0392b", ms=8)
-    ax.set_xlim(-lim, lim)
-    ax.set_ylim(-lim, lim)
-    ax.set_zlim(0.0, 0.7)
-    ax.set_xlabel("x [m]")
-    ax.set_ylabel("y [m]")
-    ax.set_zlabel("z [m]")
-    ax.view_init(elev=22, azim=-60)
-    ax.set_title(
-        "UR3 demo pose\n"
-        f"τ = [{', '.join(f'{t:.2f}' for t in tau_final)}] N·m"
-    )
-    fig.tight_layout()
-    still = FRAMES / "ur3_demo_pose.png"
-    fig.savefig(still, dpi=140)
-    plt.close(fig)
-
-    print("saved", out)
-    print("saved", still)
-    print("tau(demo) =", tau_final)
+    gif = FRAMES / "ur3_to_demo_pose.gif"
+    png = FRAMES / "ur3_demo_pose.png"
+    imageio.mimsave(gif, frames, fps=18, loop=0)
+    Image.fromarray(frames[-1]).save(png)
+    print("saved", gif)
+    print("saved", png)
+    print("tau(demo) =", tau)
 
 
 if __name__ == "__main__":
