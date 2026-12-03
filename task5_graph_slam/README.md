@@ -32,13 +32,16 @@ Needs: `numpy`, `matplotlib`, `scipy`.
 
 ## Results (from the run)
 
-| | ATE [m] | lm RMSE [m] |
-|--|---------|-------------|
-| initial | 1.056 | 1.070 |
-| no LC | 0.165 | 0.180 |
-| with LC | **0.086** | **0.109** |
-| custom graph (5.1) | 0.086 | **0.099** |
-| bearing-only (5.2) | 0.078 | **0.472** |
+| | ATE [m] | lm RMSE [m] | note |
+|--|---------|-------------|------|
+| initial | 1.056 | 1.070 | |
+| no LC | 0.165 | 0.180 | |
+| with LC | **0.086** | **0.109** | |
+| custom graph (5.1) | 0.086 | **0.099** | 10 iterations |
+| bearing-only (5.2) | 0.078 | **0.472** | scale ≈ 0.97 |
+
+- Iterations show how many steps the optimizer needed to converge to the final solution.
+- Scale is the ratio of estimated to true distances between landmarks; it drops to 0.97 without range sensors because depth is harder to observe.
 
 ### World (ground truth)
 
@@ -47,6 +50,8 @@ Needs: `numpy`, `matplotlib`, `scipy`.
 ### Part 3 — init vs no loop closure
 
 ![no loop closure](frames/fig_01.png)
+
+LM cost is the total mismatch error in the graph, which drops sharply within the first two iterations as the optimizer aligns the map.
 
 ### Part 4 — with loop closures
 

@@ -26,12 +26,16 @@ Open notebook: `graph_slam_lecture_solved.ipynb`.
 | vanilla + LC | 0.086 | 0.109 | 10 |
 | custom | 0.086 | **0.099** | 10 |
 
+Iterations show how many steps the optimizer needed to converge to the final solution.
+
 **Part 5.2 — bearing-only** (angle only, no distance)
 
 | | ATE | lm RMSE | scale |
 |--|-----|---------|-------|
 | range-bearing + LC | 0.086 | 0.109 | 1.00 |
 | bearing-only + LC | 0.078 | **0.472** | 0.97 |
+
+Scale is the ratio of estimated to true distances between landmarks; it drops to 0.97 without range sensors because depth is harder to observe.
 
 ## Visualizations (from the notebook)
 
@@ -42,6 +46,8 @@ Open notebook: `graph_slam_lecture_solved.ipynb`.
 ### Part 3 — init vs optimized (no loop closure)
 
 ![no loop closure](frames/fig_01.png)
+
+LM cost is the total mismatch error in the graph, which drops sharply within the first two iterations as the optimizer aligns the map.
 
 ### Part 4 — with loop closures
 
