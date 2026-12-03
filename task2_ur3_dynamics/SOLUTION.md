@@ -66,6 +66,19 @@ $$
 
 Why $\tau_1 = 0$: joint 1 rotates about vertical $z_0$ (parallel to gravity), so gravity makes no torque on the base joint.
 
+## Visualization
+
+Arm moves from home \(q=0\) to the demo pose above (FK stick model):
+
+![ur3 pose](frames/ur3_to_demo_pose.gif)
+
+Still frame: `frames/ur3_demo_pose.png`.
+
+```bash
+python3 solve.py
+python3 animate_pose.py
+```
+
 ## Code
 
-`ur3_params.py` · `newton_euler.py` (Standard DH) · `solve.py`
+`ur3_params.py` · `newton_euler.py` (Standard DH) · `solve.py` · `animate_pose.py`

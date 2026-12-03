@@ -1,6 +1,6 @@
-# Task 5 — Delta robot inverse kinematics
+# Extra — Delta robot inverse kinematics
 
-Exam task (Dzmitry Tsetserukou): solve **inverse kinematics** of a Delta robot for three curves — **spiral**, **triangle**, **circle** — and **visualize link motion** in Python.
+Bonus (not a numbered PDF task): solve **inverse kinematics** of a Delta robot for three curves — **spiral**, **triangle**, **circle** — and **visualize link motion** in Python.
 
 Method: lecture *Robotics 06. Kinematics of Parallel Robots* — geometric IK in the arm YZ plane, then rotate the target by $\pm 120^\circ$ for the other two legs.
 

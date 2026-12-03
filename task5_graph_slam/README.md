@@ -1,4 +1,4 @@
-# Task 4 — Graph SLAM (lecture notebook)
+# Task 5 — Graph SLAM (lecture notebook)
 
 Notebook from the Graph SLAM lecture with all TODOs filled, plus **Part 5 exam tasks**.
 
