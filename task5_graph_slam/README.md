@@ -6,6 +6,7 @@ Notebook from the Graph SLAM lecture with all TODOs filled, plus **Part 5 exam t
 |------|------|
 | `graph_slam_lecture_todo_1.ipynb` | Original assignment (TODOs) |
 | `graph_slam_lecture_solved.ipynb` | Completed notebook + Part 5 solutions |
+| [`RESULTS.md`](RESULTS.md) | Numbers + all plots for defense |
 
 ## Run
 
@@ -31,8 +32,6 @@ Needs: `numpy`, `matplotlib`, `scipy`.
 
 ## Results (from the run)
 
-See **`RESULTS.md`** for the full tables. Short version:
-
 | | ATE [m] | lm RMSE [m] |
 |--|---------|-------------|
 | initial | 1.056 | 1.070 |
@@ -41,4 +40,22 @@ See **`RESULTS.md`** for the full tables. Short version:
 | custom graph (5.1) | 0.086 | **0.099** |
 | bearing-only (5.2) | 0.078 | **0.472** |
 
-Plots: `frames/with_loop_closures.png`, `part5_custom_graph.png`, `part5_bearing_only.png`.
+### World (ground truth)
+
+![ground truth](frames/fig_00.png)
+
+### Part 3 — init vs no loop closure
+
+![no loop closure](frames/fig_01.png)
+
+### Part 4 — with loop closures
+
+![with loop closures](frames/with_loop_closures.png)
+
+### Part 5.1 — custom graph
+
+![custom graph](frames/part5_custom_graph.png)
+
+### Part 5.2 — bearing-only
+
+![bearing only](frames/part5_bearing_only.png)

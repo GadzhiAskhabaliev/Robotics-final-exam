@@ -9,8 +9,6 @@ Open notebook: `graph_slam_lecture_solved.ipynb`.
 | next code cell | **5.1 custom graph** |
 | last code cell | **5.2 bearing-only** |
 
-Plots: `frames/with_loop_closures.png`, `part5_custom_graph.png`, `part5_bearing_only.png`.
-
 ## Numbers from the run
 
 **Loop closures help (Parts 3–4)**
@@ -34,6 +32,28 @@ Plots: `frames/with_loop_closures.png`, `part5_custom_graph.png`, `part5_bearing
 |--|-----|---------|-------|
 | range-bearing + LC | 0.086 | 0.109 | 1.00 |
 | bearing-only + LC | 0.078 | **0.472** | 0.97 |
+
+## Visualizations (from the notebook)
+
+### World (ground truth)
+
+![ground truth](frames/fig_00.png)
+
+### Part 3 — init vs optimized (no loop closure)
+
+![no loop closure](frames/fig_01.png)
+
+### Part 4 — with loop closures
+
+![with loop closures](frames/with_loop_closures.png)
+
+### Part 5.1 — custom graph vs vanilla
+
+![custom graph](frames/part5_custom_graph.png)
+
+### Part 5.2 — bearing-only vs range-bearing
+
+![bearing only](frames/part5_bearing_only.png)
 
 ## One-line ideas
 
