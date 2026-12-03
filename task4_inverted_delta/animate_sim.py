@@ -36,7 +36,7 @@ def _paint_trail(renderer, trail):
         mujoco.mjv_initGeom(
             scn.geoms[scn.ngeom],
             mujoco.mjtGeom.mjGEOM_CAPSULE,
-            np.array([0.0016, 0.5 * max(np.linalg.norm(b - a), 1e-4), 0.0]),
+            np.array([0.0022, 0.5 * max(np.linalg.norm(b - a), 1e-4), 0.0]),
             0.5 * (a + b),
             _capsule_mat(a, b),
             np.array([0.95, 0.12, 0.08, 1.0]),
@@ -64,8 +64,8 @@ def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
 
     renderer = mujoco.Renderer(sim.model, 480, 640)
     cam = mujoco.MjvCamera()
-    cam.lookat[:] = [0.0, 0.0, -0.13]
-    cam.distance = 0.34
+    cam.lookat[:] = [0.0, 0.0, -0.07]
+    cam.distance = 0.48
     cam.azimuth = azimuth
     cam.elevation = elevation
 

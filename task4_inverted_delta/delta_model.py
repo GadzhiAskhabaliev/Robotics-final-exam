@@ -125,7 +125,7 @@ def workspace_point_cloud(n_per_joint: int = 18) -> np.ndarray:
     return np.asarray(pts, float)
 
 
-def triangle_2d(n: int = 150, side: float = 0.020, z: float = -0.115) -> np.ndarray:
+def triangle_2d(n: int = 150, side: float = 0.006, z: float = -0.118) -> np.ndarray:
     """One planar path inside Mechanism-1 workspace (exam 4.2)."""
     R = side / math.sqrt(3.0)
     verts = np.array(
@@ -144,11 +144,11 @@ def triangle_2d(n: int = 150, side: float = 0.020, z: float = -0.115) -> np.ndar
 
 
 def helix_3d(
-    n: int = 180,
-    radius: float = 0.004,
-    z0: float = -0.122,
-    z1: float = -0.114,
-    turns: float = 1.5,
+    n: int = 140,
+    radius: float = 0.002,
+    z0: float = -0.119,
+    z1: float = -0.117,
+    turns: float = 1.0,
 ) -> np.ndarray:
     """One spatial path inside Mechanism-1 workspace (exam 4.3).
 
