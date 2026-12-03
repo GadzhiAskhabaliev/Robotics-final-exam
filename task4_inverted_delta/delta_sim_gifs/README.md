@@ -1,9 +1,6 @@
-# Delta live GIFs — same robot as workspace
+# Live MuJoCo GIFs (Task 4)
 
-MuJoCo closed-chain model `../model/delta_closed.xml`.  
-Workspace cloud + these paths all come from `../delta_model.py`.
+Same robot as `../delta_model.py` and `../model/delta_closed.xml`.
 
-| File | Exam part |
-|------|-----------|
-| `delta_circle_live.gif` | 4.2 circle |
-| `delta_helix_live.gif` | 4.3 helix |
+- `delta_circle_live.gif` — 4.2
+- `delta_helix_live.gif` — 4.3
