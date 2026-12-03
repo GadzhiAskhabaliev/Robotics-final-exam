@@ -1,49 +1,34 @@
-# Task 5 — Graph SLAM results (for defense)
+# Task 5 — Graph SLAM (defense sheet)
 
-## Idea in one line
+Open notebook: `graph_slam_lecture_solved.ipynb` → scroll to **Part 5**.
 
-Robot drives with noisy odometry and sees landmarks → we build a **factor graph** and optimize poses + map together.
-
-## What to open
-
-| File | Show |
+| Cell | What |
 |------|------|
-| `graph_slam_lecture_solved.ipynb` | scroll to **Part 5** |
-| `frames/with_loop_closures.png` | vanilla with loop closures |
-| `frames/part5_custom_graph.png` | custom graph comparison |
-| `frames/part5_bearing_only.png` | bearing-only comparison |
+| Part 5 exam text | original assignment |
+| **Part 5 solutions** | short explanation of what we did |
+| next code cell | **5.1 custom graph** |
+| last code cell | **5.2 bearing-only** |
 
-## Numbers (already run)
+Plots also in `frames/part5_custom_graph.png`, `frames/part5_bearing_only.png`.
 
-**Loop closures help**
+## One-line ideas
 
-| | ATE [m] | lm RMSE [m] |
-|--|---------|-------------|
-| initial | 1.06 | 1.07 |
-| no LC | 0.17 | 0.18 |
-| with LC | **0.086** | **0.109** |
+- **Odometry** = path from wheels (noisy).
+- **Graph SLAM** = fix path + map together using constraints (edges).
+- **5.1** = more edges (dense loops + landmark rings) → map a bit better.
+- **5.2** = only angle to landmarks (no distance) → landmarks/scale worse.
 
-**Part 5.1 — custom graph** (more loop closures + landmark–landmark rings)
+## Numbers
 
-| | ATE | lm RMSE | iters |
-|--|-----|---------|-------|
-| vanilla + LC | 0.086 | 0.109 | 10 |
-| custom | 0.086 | **0.099** | 10 |
+| | ATE | lm RMSE | note |
+|--|-----|---------|------|
+| vanilla + LC | 0.086 | 0.109 | Part 4 baseline |
+| custom graph | 0.086 | **0.099** | 5.1 |
+| bearing-only | 0.078 | **0.472** | 5.2, scale≈0.97 |
 
-→ map a bit better; trajectory about the same.
+## If professor opens the code
 
-**Part 5.2 — bearing-only** (camera angle only, no range)
+Point to comments at top of each Part 5 cell:
 
-| | ATE | lm RMSE | scale |
-|--|-----|---------|-------|
-| range-bearing | 0.086 | 0.109 | 1.00 |
-| bearing-only | 0.078 | **0.47** | 0.97 |
-
-→ without distance, **landmarks get worse** (scale weaker).
-
-## Say in English
-
-1. *Graph SLAM jointly optimizes robot poses and landmarks with a factor graph.*
-2. *Loop closures reduce drift — ATE drops from 1.06 m to 0.09 m.*
-3. *Custom graph adds denser constraints; landmark RMSE improves slightly.*
-4. *Bearing-only drops range; map error grows because scale is weakly observable.*
+1. Custom = same LM, **new edges only** (`edges_loop_dense`, `edges_ll`).
+2. Bearing-only = `res_bo` / `jac_bo` (angle only); soft landmark prior = weak scale without range.
