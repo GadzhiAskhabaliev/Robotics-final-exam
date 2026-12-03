@@ -1,52 +1,48 @@
-# Task 4 — Delta in MuJoCo (one model only)
+# Task 4 — Inverted Delta, Mechanism 1, in MuJoCo
 
-All results below are for **one** closed-chain Delta robot:
+One robot. Parameters are the exam slide (mechanism **1**), and the motion is the MuJoCo model `model/delta_mech1.xml`.
 
-- model file: `model/delta_closed.xml`
-- kinematics: `delta_model.py` (same numbers as the XML)
-- live motion: `animate_sim.py` → `delta_sim_gifs/`
+| | |
+|--|--|
+| base ring | $100$ mm |
+| $L_1$ | $60$ mm |
+| $L_2$ | $108$ mm |
+| $r_a$ | $134.46$ mm |
+| $r_c$ | $29.45$ mm |
+| $\theta$ | $[0^\circ,\ 90^\circ]$ |
 
-Simulator: **MuJoCo**. Model: FlexPicker-style closed-chain Delta (`model/SOURCE.txt`).
+Closed chain: 3 motor hinges, 3 forearms, platform that only translates. The red stroke is a capsule trail in the MuJoCo scene, under the pen, not a drawing on the picture.
 
-## 4.1 Workspace point cloud (FK)
+## 4.1 Workspace
 
-Sample motor angles → FK → EE cloud.
+The cloud is the platform position MuJoCo reaches on a joint grid (`sim_robot.py`).
 
 ![workspace](frames/workspace_cloud.png)
 
-## 4.2 2D trajectory — circle
+It is small: $L_1 = 60$ mm is short next to $r_a - r_c$.
 
-Same model; path inside the cloud (IK-checked).
+## 4.2 One 2D path
 
-![traj2d](frames/traj_2d_circle.png)
+Equilateral triangle inside that cloud. IK in `delta_model.py`, motion in MuJoCo.
 
-Live in MuJoCo:
+![triangle](frames/traj_2d_triangle.png)
 
-![circle live](delta_sim_gifs/delta_circle_live.gif)
+![triangle gif](frames/mujoco_triangle.gif)
 
-## 4.3 3D trajectory — helix
+## 4.3 One 3D path
 
-![traj3d](frames/traj_3d_helix.png)
+Helix inside the same cloud.
 
-Live in MuJoCo:
+![helix](frames/traj_3d_helix.png)
 
-![helix live](delta_sim_gifs/delta_helix_live.gif)
+![helix gif](frames/mujoco_helix.gif)
 
 ## Run
 
 ```bash
 cd task4_inverted_delta
-python3 solve.py         # cloud + path plots
-python3 animate_sim.py   # MuJoCo GIFs
+python3 solve.py
+python3 animate_sim.py
 ```
 
-## Files to open on defense
-
-| File | What |
-|------|------|
-| `delta_model.py` | FK / IK / cloud / paths |
-| `model/delta_closed.xml` | MuJoCo robot |
-| `frames/workspace_cloud.png` | 4.1 |
-| `frames/traj_2d_circle.png` | 4.2 plot |
-| `frames/traj_3d_helix.png` | 4.3 plot |
-| `delta_sim_gifs/*.gif` | live drawing |
+Open `model/delta_mech1.xml` (the robot) and `delta_model.py` (`forward`, `triangle_2d`, `helix_3d`).

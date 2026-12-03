@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import numpy as np
 
+# What is inside: a DH list of 6 rows (one per UR3 joint) with link lengths (a, d),
+# twist angles (alpha), link masses (mass), and center-of-mass coordinates (CoM).
+# At the bottom, the gravity vector is G = [0, 0, -9.81].
+# The inertia tensor I is not in the table, because the exam sets it to zero.
 # a [m], d [m], alpha [rad], mass [kg], CoM [m] in link frame
 DH = [
     (0.0, 0.1519, np.pi / 2, 2.0, np.array([0.0, -0.02, 0.0])),

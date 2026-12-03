@@ -1,0 +1,101 @@
+<mujoco model="delta_mech1">
+  <!-- Exam Task 4, Mechanism 1.
+       ra=134.46 mm, rc=29.45 mm, L1=60 mm, L2=108 mm, theta in [0, pi/2].
+       Closed chain: 3 motor hinges + 3 forearm free bodies + platform slides. -->
+  <compiler angle="radian" autolimits="true"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+  </visual>
+
+  <option timestep="0.0005" gravity="0 0 -9.81" integrator="implicitfast" solver="Newton" iterations="40"/>
+
+  <default>
+    <geom contype="0" conaffinity="0" density="8000"/>
+    <joint damping="0.4"/>
+    <site size="0.004"/>
+  </default>
+
+  <worldbody>
+    <light pos="0.2 0.15 0.35" dir="-0.3 -0.2 -1"/>
+    <light pos="-0.2 -0.1 0.3" dir="0.2 0.1 -1" diffuse="0.5 0.5 0.5"/>
+
+    <geom name="floor" type="plane" pos="0 0 -0.22" size="0.35 0.35 0.01" rgba="0.82 0.82 0.84 1"/>
+    <geom name="paper" type="box" pos="0 0 -0.168" size="0.07 0.07 0.0015" rgba="0.97 0.96 0.92 1"/>
+
+    <geom name="base_plate" type="cylinder" pos="0 0 0" size="0.100 0.006" rgba="0.55 0.55 0.58 1"/>
+
+    <!-- Platform center at the home pose (all theta = 0.7). Slides are offsets from here. -->
+    <body name="platform" pos="0 0 -0.129035">
+      <joint name="platform_x" type="slide" axis="1 0 0" limited="true" range="-0.06 0.06" damping="1.5"/>
+      <joint name="platform_y" type="slide" axis="0 1 0" limited="true" range="-0.06 0.06" damping="1.5"/>
+      <joint name="platform_z" type="slide" axis="0 0 1" limited="true" range="-0.05 0.06" damping="1.5"/>
+
+      <geom name="frame12" type="capsule" fromto="0.02945 0 0 -0.014725 0.025504 0" size="0.0032" rgba="0.12 0.32 0.95 1"/>
+      <geom name="frame23" type="capsule" fromto="-0.014725 0.025504 0 -0.014725 -0.025504 0" size="0.0032" rgba="0.12 0.32 0.95 1"/>
+      <geom name="frame31" type="capsule" fromto="-0.014725 -0.025504 0 0.02945 0 0" size="0.0032" rgba="0.12 0.32 0.95 1"/>
+      <geom name="pen" type="capsule" fromto="0 0 0 0 0 -0.028" size="0.0018" rgba="0.9 0.15 0.08 1"/>
+      <site name="tip" pos="0 0 -0.028" size="0.002" rgba="1 0 0 1"/>
+
+      <site name="p1" pos="0.02945 0 0"/>
+      <site name="p2" pos="-0.014725 0.025504 0"/>
+      <site name="p3" pos="-0.014725 -0.025504 0"/>
+    </body>
+
+    <body name="upper1" pos="0.13446 0 0">
+      <joint name="motor1" type="hinge" axis="0 -1 0" limited="true" range="0 1.5708" damping="0.15"/>
+      <geom name="hub1" type="sphere" size="0.010" rgba="0.08 0.08 0.08 1"/>
+      <geom name="upper1_geom" type="capsule" fromto="0 0 0 -0.06 0 0" size="0.0055" rgba="0.75 0.15 0.12 1"/>
+      <site name="elbow1" pos="-0.06 0 0"/>
+    </body>
+
+    <body name="fore1" pos="0.059010 0 -0.083844">
+      <freejoint name="fore1_free"/>
+      <geom name="fore1_geom" type="capsule" fromto="0.029560 0 0.045191 -0.029560 0 -0.045191" size="0.0035" rgba="0.12 0.12 0.12 1"/>
+      <site name="fore1_top" pos="0.029560 0 0.045191"/>
+      <site name="fore1_bot" pos="-0.029560 0 -0.045191"/>
+    </body>
+
+    <body name="upper2" pos="-0.06723 0.116446 0">
+      <joint name="motor2" type="hinge" axis="0.866025 0.5 0" limited="true" range="0 1.5708" damping="0.15"/>
+      <geom name="hub2" type="sphere" size="0.010" rgba="0.08 0.08 0.08 1"/>
+      <geom name="upper2_geom" type="capsule" fromto="0 0 0 0.03 -0.051962 0" size="0.0055" rgba="0.75 0.15 0.12 1"/>
+      <site name="elbow2" pos="0.03 -0.051962 0"/>
+    </body>
+
+    <body name="fore2" pos="-0.029505 0.051104 -0.083844">
+      <freejoint name="fore2_free"/>
+      <geom name="fore2_geom" type="capsule" fromto="-0.014780 0.025599 0.045191 0.014780 -0.025599 -0.045191" size="0.0035" rgba="0.12 0.12 0.12 1"/>
+      <site name="fore2_top" pos="-0.014780 0.025599 0.045191"/>
+      <site name="fore2_bot" pos="0.014780 -0.025599 -0.045191"/>
+    </body>
+
+    <body name="upper3" pos="-0.06723 -0.116446 0">
+      <joint name="motor3" type="hinge" axis="-0.866025 0.5 0" limited="true" range="0 1.5708" damping="0.15"/>
+      <geom name="hub3" type="sphere" size="0.010" rgba="0.08 0.08 0.08 1"/>
+      <geom name="upper3_geom" type="capsule" fromto="0 0 0 0.03 0.051962 0" size="0.0055" rgba="0.75 0.15 0.12 1"/>
+      <site name="elbow3" pos="0.03 0.051962 0"/>
+    </body>
+
+    <body name="fore3" pos="-0.029505 -0.051104 -0.083844">
+      <freejoint name="fore3_free"/>
+      <geom name="fore3_geom" type="capsule" fromto="-0.014780 -0.025599 0.045191 0.014780 0.025599 -0.045191" size="0.0035" rgba="0.12 0.12 0.12 1"/>
+      <site name="fore3_top" pos="-0.014780 -0.025599 0.045191"/>
+      <site name="fore3_bot" pos="0.014780 0.025599 -0.045191"/>
+    </body>
+  </worldbody>
+
+  <equality>
+    <connect site1="elbow1" site2="fore1_top" solref="0.02 1" solimp="0.95 0.99 0.001 0.5 2"/>
+    <connect site1="elbow2" site2="fore2_top" solref="0.02 1" solimp="0.95 0.99 0.001 0.5 2"/>
+    <connect site1="elbow3" site2="fore3_top" solref="0.02 1" solimp="0.95 0.99 0.001 0.5 2"/>
+    <connect site1="fore1_bot" site2="p1" solref="0.02 1" solimp="0.95 0.99 0.001 0.5 2"/>
+    <connect site1="fore2_bot" site2="p2" solref="0.02 1" solimp="0.95 0.99 0.001 0.5 2"/>
+    <connect site1="fore3_bot" site2="p3" solref="0.02 1" solimp="0.95 0.99 0.001 0.5 2"/>
+  </equality>
+
+  <actuator>
+    <position name="act1" joint="motor1" kp="25" kv="1.5" ctrlrange="0 1.5708"/>
+    <position name="act2" joint="motor2" kp="25" kv="1.5" ctrlrange="0 1.5708"/>
+    <position name="act3" joint="motor3" kp="25" kv="1.5" ctrlrange="0 1.5708"/>
+  </actuator>
+</mujoco>

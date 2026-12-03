@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Task 4 — same MuJoCo Delta as workspace: draw circle / helix in closed-chain sim."""
+"""MuJoCo Mechanism 1 draws the exam paths. The stroke is a 3D trail in the scene."""
 
 from __future__ import annotations
 
@@ -8,112 +8,94 @@ from pathlib import Path
 import imageio.v2 as imageio
 import mujoco
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-from delta_model import circle_2d, helix_3d, ik
+from delta_model import helix_3d, inverse, triangle_2d
+from sim_robot import SimDelta
 
 ROOT = Path(__file__).resolve().parent
-MODEL = ROOT / "model" / "delta_closed.xml"
-OUT = ROOT / "delta_sim_gifs"
-FRAMES = ROOT / "frames"
-
-Kp, Kd, tau_limit = 140.0, 16.0, 20.0
+OUT = ROOT / "frames"
 
 
-def annotate(rgb, title, subtitle):
-    img = Image.fromarray(rgb)
-    draw = ImageDraw.Draw(img)
-    try:
-        font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 18)
-        font_s = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 14)
-    except Exception:
-        font = ImageFont.load_default()
-        font_s = font
-    draw.rectangle((8, 8, 630, 70), fill=(255, 255, 255, 220))
-    draw.text((16, 14), title, fill=(20, 20, 20), font=font)
-    draw.text((16, 40), subtitle, fill=(40, 40, 40), font=font_s)
-    return np.asarray(img)
+def _capsule_mat(a, b):
+    d = b - a
+    n = np.linalg.norm(d)
+    z = d / n if n > 1e-9 else np.array([0.0, 0.0, 1.0])
+    tmp = np.array([1.0, 0.0, 0.0]) if abs(z[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+    x = np.cross(tmp, z)
+    x /= np.linalg.norm(x)
+    y = np.cross(z, x)
+    return np.column_stack([x, y, z]).reshape(9)
 
 
-def run_path(name: str, path: np.ndarray):
-    model = mujoco.MjModel.from_xml_path(str(MODEL))
-    data = mujoco.MjData(model)
-    motors = ["motor1", "motor2", "motor3"]
-    qadr = [
-        model.jnt_qposadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, n)]
-        for n in motors
-    ]
-    vadr = [
-        model.jnt_dofadr[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, n)]
-        for n in motors
-    ]
-    ee_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "platform")
+def _paint_trail(renderer, trail):
+    scn = renderer.scene
+    for a, b in zip(trail[:-1], trail[1:]):
+        if scn.ngeom >= scn.maxgeom - 1:
+            break
+        mujoco.mjv_initGeom(
+            scn.geoms[scn.ngeom],
+            mujoco.mjtGeom.mjGEOM_CAPSULE,
+            np.array([0.0016, 0.5 * max(np.linalg.norm(b - a), 1e-4), 0.0]),
+            0.5 * (a + b),
+            _capsule_mat(a, b),
+            np.array([0.95, 0.12, 0.08, 1.0]),
+        )
+        scn.ngeom += 1
 
-    renderer = mujoco.Renderer(model, height=480, width=640)
+
+def _label(img, title, sub):
+    im = Image.fromarray(img)
+    draw = ImageDraw.Draw(im)
+    draw.rectangle((0, 0, im.width, 36), fill=(255, 255, 255))
+    draw.text((8, 2), title, fill=(0, 0, 0))
+    draw.text((8, 18), sub, fill=(40, 40, 40))
+    return np.asarray(im)
+
+
+def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
+    sim = SimDelta()
+    qs = [inverse(*p) for p in path]
+    sim.place(qs[0])
+
+    renderer = mujoco.Renderer(sim.model, 480, 640)
     cam = mujoco.MjvCamera()
-    cam.lookat[:] = [0.0, 0.0, 0.35]
-    cam.distance = 1.55
-    cam.azimuth = 135
-    cam.elevation = -25
-
-    q = ik(*path[0])
-    for a, qi in zip(qadr, q):
-        data.qpos[a] = qi
-    mujoco.mj_forward(model, data)
-    for _ in range(400):
-        q_des = ik(*path[0], q_hint=q)
-        q = q_des
-        for i in range(3):
-            e = q_des[i] - data.qpos[qadr[i]]
-            de = -data.qvel[vadr[i]]
-            data.ctrl[i] = float(np.clip(Kp * e + Kd * de, -tau_limit, tau_limit))
-        mujoco.mj_step(model, data)
+    cam.lookat[:] = [0.0, 0.0, -0.13]
+    cam.distance = 0.34
+    cam.azimuth = azimuth
+    cam.elevation = elevation
 
     frames = []
     trail = []
-    steps_per = 25
-    for p_des in path:
-        q_des = ik(*p_des, q_hint=q)
-        q = q_des
-        for _ in range(steps_per):
-            for i in range(3):
-                e = q_des[i] - data.qpos[qadr[i]]
-                de = -data.qvel[vadr[i]]
-                data.ctrl[i] = float(np.clip(Kp * e + Kd * de, -tau_limit, tau_limit))
-            mujoco.mj_step(model, data)
-        ee = data.xpos[ee_id].copy()
-        trail.append(ee)
-        renderer.update_scene(data, camera=cam)
-        img = Image.fromarray(renderer.render().copy())
-        draw = ImageDraw.Draw(img)
-        for pt in trail[::2]:
-            u = int(320 + (pt[0] - cam.lookat[0]) * 520)
-            v = int(300 - (pt[1] - cam.lookat[1]) * 520 - (pt[2] - cam.lookat[2]) * 180)
-            draw.ellipse((u - 2, v - 2, u + 2, v + 2), fill=(255, 40, 40))
-        rgb = annotate(
-            np.asarray(img),
-            f"Task 4 — Delta MuJoCo · {name}",
-            f"same model as workspace  EE≈({ee[0]:.3f},{ee[1]:.3f},{ee[2]:.3f}) m",
+    errs = []
+    for i, th in enumerate(qs):
+        sim.place(th)
+        ee = sim.hold(th, 8)
+        errs.append(np.linalg.norm(ee - path[i]))
+        trail.append(sim.tip_pos())
+        if i % 2:
+            continue
+        renderer.update_scene(sim.data, camera=cam)
+        _paint_trail(renderer, trail)
+        frames.append(
+            _label(
+                renderer.render().copy(),
+                f"MuJoCo · Mechanism 1 · {name}",
+                f"EE ({ee[0]:+.3f}, {ee[1]:+.3f}, {ee[2]:+.3f}) m",
+            )
         )
-        frames.append(rgb)
-
-    frames.extend([frames[-1]] * 12)
-    OUT.mkdir(exist_ok=True)
-    FRAMES.mkdir(exist_ok=True)
-    gif = OUT / f"delta_{name}_live.gif"
-    png = OUT / f"delta_{name}_view.png"
-    imageio.mimsave(gif, frames, fps=16, loop=0)
-    Image.fromarray(frames[len(frames) // 2]).save(png)
-    imageio.mimsave(FRAMES / f"sim_{name}.gif", frames, fps=16, loop=0)
-    Image.fromarray(frames[len(frames) // 2]).save(FRAMES / f"sim_{name}.png")
-    print("saved", gif)
-    return gif
+    renderer.close()
+    dest = OUT / f"mujoco_{name}.gif"
+    imageio.mimsave(dest, frames, duration=0.06, loop=0)
+    view = OUT / f"mujoco_{name}_view.png"
+    imageio.imwrite(view, frames[-1])
+    print(f"{name}: max |EE error| {max(errs)*1000:.1f} mm  saved {dest}")
 
 
 def main():
-    run_path("circle", circle_2d())
-    run_path("helix", helix_3d())
-    print("done →", OUT)
+    OUT.mkdir(exist_ok=True)
+    run("triangle", triangle_2d(), elevation=-42, azimuth=140)
+    run("helix", helix_3d(), elevation=-18, azimuth=155)
 
 
 if __name__ == "__main__":

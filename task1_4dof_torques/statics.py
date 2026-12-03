@@ -32,4 +32,8 @@ def jacobian_transpose(q, L):
     """J^T from virtual work: tau = J^T f  →  extract coeff matrix via sympy."""
     _, _, force = symbols_robot()
     tau = force_propagation(q, L, force)
+    # In jacobian_transpose, SymPy separates the robot's geometry from the force
+    # variables by extracting the coefficients in front of fx, fy, and fz.
+    # This gives a 4-by-3 sensitivity table J^T, where each row shows how much
+    # leverage a motor feels from forces in the X, Y, and Z directions.
     return sp.simplify(tau.jacobian(list(force)))

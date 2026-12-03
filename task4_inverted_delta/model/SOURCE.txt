@@ -1,1 +1,9 @@
-MuJoCo closed-chain Delta model from https://github.com/frankzhangxinzhi/delta-robot-mujoco (inspired by ABB IRB 360 FlexPicker geometry; not an official ABB model).
+Built for the exam, not copied from a CAD library.
+
+Mechanism 1 (PDF):
+  base ring 100 mm, L1 60 mm, L2 108 mm,
+  ra 134.46 mm, rc 29.45 mm, theta in [0, 90] deg.
+
+Closed chain in MuJoCo: three hinge motors, three forearm bodies,
+six connect constraints onto the moving platform.
+File: delta_mech1.xml
