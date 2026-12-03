@@ -35,17 +35,19 @@ Model: `gazebo/models/omni_robot` (blue disk + red nose).
 
 ### Live GUI recordings
 
+All in folder [`gazebo_gifs/`](gazebo_gifs/).
+
 #### Circle (mean track err ≈ 3.2 cm)
 
-![gazebo circle live](frames/gazebo_circle_live.gif)
+![gazebo circle live](gazebo_gifs/gazebo_circle_live.gif)
 
 #### Rectangle (mean track err ≈ 2.6 cm)
 
-![gazebo rectangle live](frames/gazebo_rectangle_live.gif)
+![gazebo rectangle live](gazebo_gifs/gazebo_rectangle_live.gif)
 
 #### Snake (mean track err ≈ 3.7 cm)
 
-![gazebo snake live](frames/gazebo_snake_live.gif)
+![gazebo snake live](gazebo_gifs/gazebo_snake_live.gif)
 
 ### Odometry vs reference (from same runs)
 
