@@ -73,11 +73,16 @@ def forward(thetas) -> Optional[np.ndarray]:
     return p1 if p1[2] <= p2[2] else p2
 
 
-def inverse(x: float, y: float, z: float) -> np.ndarray:
-    """IK: platform center → (θ1,θ2,θ3) [rad]."""
+def inverse(x: float, y: float, z: float, q_hint=None) -> np.ndarray:
+    """IK: platform center → (θ1,θ2,θ3) [rad].
+
+    Each arm has two angles that reach the same point. q_hint keeps the arm
+    on the same branch as the previous pose, so the upper link does not flip.
+    """
     P = np.array([x, y, z], float)
+    hint = np.full(3, 0.7) if q_hint is None else np.asarray(q_hint, float)
     thetas = []
-    for ph in PHIS:
+    for i, ph in enumerate(PHIS):
         Ai = np.array([RA * math.cos(ph), RA * math.sin(ph), 0.0])
         Ci = P + np.array([RC * math.cos(ph), RC * math.sin(ph), 0.0])
         d = Ci - Ai
@@ -91,20 +96,19 @@ def inverse(x: float, y: float, z: float) -> np.ndarray:
         alpha = math.atan2(B, A)
         cos_psi = max(-1.0, min(1.0, rhs / R))
         psi = math.acos(cos_psi)
-        cands = [alpha + psi, alpha - psi]
-        best, besterr = None, 1e9
-        for th in cands:
+        valid = []
+        for th in (alpha + psi, alpha - psi):
             th = (th + math.pi) % (2 * math.pi) - math.pi
-            if th < THETA_MIN - 0.25 or th > THETA_MAX + 0.25:
+            if th < THETA_MIN - 1e-6 or th > THETA_MAX + 1e-6:
                 continue
             r = RA - L1 * math.cos(th)
             Bi = np.array([r * math.cos(ph), r * math.sin(ph), -L1 * math.sin(th)])
             err = abs(np.linalg.norm(Ci - Bi) - L2)
-            if err < besterr:
-                besterr, best = err, th
-        if best is None or besterr > 1e-4:
+            if err < 1e-4:
+                valid.append(float(np.clip(th, THETA_MIN, THETA_MAX)))
+        if not valid:
             raise ValueError("unreachable")
-        thetas.append(float(np.clip(best, THETA_MIN, THETA_MAX)))
+        thetas.append(min(valid, key=lambda q: abs(q - hint[i])))
     return np.asarray(thetas, float)
 
 
@@ -153,4 +157,9 @@ def helix_3d(
 
 
 def validate_path(path: np.ndarray) -> np.ndarray:
-    return np.asarray([inverse(*p) for p in path], float)
+    qs = []
+    hint = None
+    for p in path:
+        hint = inverse(*p, q_hint=hint)
+        qs.append(hint)
+    return np.asarray(qs, float)

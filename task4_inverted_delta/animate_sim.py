@@ -55,7 +55,11 @@ def _label(img, title, sub):
 
 def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
     sim = SimDelta()
-    qs = [inverse(*p) for p in path]
+    qs = []
+    hint = None
+    for p in path:
+        hint = inverse(*p, q_hint=hint)
+        qs.append(hint)
     sim.place(qs[0])
 
     renderer = mujoco.Renderer(sim.model, 480, 640)
