@@ -65,6 +65,8 @@ $$
 
 $\tau_4 = L_2 f_y$ does not need the angles. Here $f_y=50$, so $\tau_4=50 L_2$ in any pose.
 
+For the force vector (100, 50, 10) [уа́н ха́ндред, фи́фти, те́н] at the zero configuration where all angles are zero, our formulas simplify directly to these values: τ₁ [та́у уа́н] and τ₃ [та́у сри́] equal -100 L₁ + 10 L₂, while τ₂ [та́у ту́] and τ₄ [та́у фо́] equal 50 L₂—and τ₄ stays 50 L₂ in any robot pose.
+
 ## Jacobian transpose (Task 1.2)
 
 Tip moment is zero, so $f=(f_x,f_y,f_z)$ and $J^{T}$ is $4\times 3$: $\tau = J^{T} f$.  
