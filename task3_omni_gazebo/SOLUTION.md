@@ -1,7 +1,6 @@
 # Task 3 — solution
 
 3-wheel omni-robot: lecture IK/FK + trajectories with heading = path tangent.
-**Animate the motion** (GIFs below + Gazebo live run).
 
 ## Lecture kinematics
 
@@ -31,9 +30,10 @@ Check: $(V_x, V_y, \omega)=(1,\ 0,\ 0)$ → wheel rates $(32.075,\ 0,\ -32.075)$
 
 Forward kinematics = inverse of that map. World velocity = rotate body twist by robot yaw $\theta$.
 
-## Animations
+## Offline preview (not Gazebo GUI)
 
-Blue triangle = robot; tip = heading (path tangent). Green = trail.
+GIFs below are a **top-down preview** of the same SDF body as in Gazebo (`gazebo/models/omni_robot`: blue disk + red nose), driven by the planned path.  
+They are **not** screen recordings of `gzclient`.
 
 ### Rectangle
 
@@ -47,19 +47,32 @@ Blue triangle = robot; tip = heading (path tangent). Green = trail.
 
 ![snake animation](frames/snake.gif)
 
-## Gazebo
+## Gazebo (real simulator run)
 
-Live animation in simulator:
+Live closed-loop tracking in Gazebo Classic + ROS 2:
 
 ```bash
 bash run_gazebo.sh rectangle   # or circle | snake
 ```
 
-Closed-loop tracking mean error ≈ 3.2 / 3.5 / 3.8 cm.  
-Result plots: `frames/gazebo_rectangle.png`, `gazebo_circle.png`, `gazebo_snake.png`.
+What was logged from **`/odom` in Gazebo** (ref vs odom, mean track error):
+
+| Trajectory | mean error | plot |
+|------------|------------|------|
+| rectangle | ~3.2 cm | `frames/gazebo_rectangle.png` |
+| circle | ~3.5 cm | `frames/gazebo_circle.png` |
+| snake | ~3.8 cm | `frames/gazebo_snake.png` |
+
+![gazebo rectangle](frames/gazebo_rectangle.png)
+
+![gazebo circle](frames/gazebo_circle.png)
+
+![gazebo snake](frames/gazebo_snake.png)
+
+Model: `gazebo/models/omni_robot/model.sdf` · world: `gazebo/worlds/omni.world` · controller: `gazebo_run.py`
 
 ## Code
 
 - `omni_kinematics.py` — IK / FK
-- `trajectories.py` — paths, PNG + **GIF animation**
-- `gazebo_run.py` / `run_gazebo.sh` — Gazebo motion
+- `trajectories.py` — paths + offline preview GIFs
+- `gazebo_run.py` / `run_gazebo.sh` — Gazebo closed-loop
