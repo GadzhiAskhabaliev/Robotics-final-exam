@@ -1,16 +1,15 @@
 # Robotics Final Exam
 
-Gadzhi Askhabaliev — solutions for all three final-exam tasks.
+Gadzhi Askhabaliev — solutions for all final-exam tasks.
 
-| Task | Folder | Topic |
-|------|--------|-------|
-| 1 | [`task1_4dof_torques/`](task1_4dof_torques/) | 4-DoF static torques (lecture propagation) — see `SOLUTION.md` |
-| 2 | [`task2_ur3_dynamics/`](task2_ur3_dynamics/) | UR3 Newton–Euler dynamics (I = 0) — see `SOLUTION.md` |
-| 3 | [`task3_omni_gazebo/`](task3_omni_gazebo/) | Omni IK/FK + Gazebo trajectories — see `SOLUTION.md` |
-| 4 | [`task4_graph_slam/`](task4_graph_slam/) | Graph SLAM lecture notebook + Part 5 exam tasks |
-| 5 | [`task5_delta_ik/`](task5_delta_ik/) | Delta robot IK on spiral / triangle / circle — see `SOLUTION.md` |
-
-Tasks 1–3 and 5: code + `SOLUTION.md`. Task 4: notebook.
+| Exam task | Folder | Topic |
+|-----------|--------|-------|
+| **1** | [`task1_4dof_torques/`](task1_4dof_torques/) | 4-DoF static torques + \(J^{T}\) |
+| **2** | [`task2_ur3_dynamics/`](task2_ur3_dynamics/) | UR3 Newton–Euler (\(I=0\)) |
+| **3** | [`task3_omni_gazebo/`](task3_omni_gazebo/) | Omni IK/FK + Gazebo trajectories |
+| **4** | [`task4_inverted_delta/`](task4_inverted_delta/) | Inverted Delta FK, workspace cloud, 2D+3D paths |
+| **5** | [`task4_graph_slam/`](task4_graph_slam/) | Graph SLAM Part 5 (custom graph + bearing-only) |
+| extra | [`task5_delta_ik/`](task5_delta_ik/) | Bonus Delta IK animations (spiral / triangle / circle) |
 
 ## Quick run
 
@@ -27,10 +26,13 @@ cd task3_omni_gazebo && python3 trajectories.py
 # Task 3 Gazebo (ROS 2 Humble + Gazebo Classic)
 cd task3_omni_gazebo && bash run_gazebo.sh rectangle   # or circle / snake
 
-# Task 4 Graph SLAM notebook
+# Task 4 Inverted Delta workspace
+cd task4_inverted_delta && python3 solve.py
+
+# Task 5 Graph SLAM notebook
 cd task4_graph_slam && jupyter notebook graph_slam_lecture_solved.ipynb
 
-# Task 5 Delta IK + animations
+# Extra Delta IK GIFs
 cd task5_delta_ik && python3 solve.py && python3 animate.py
 ```
 
