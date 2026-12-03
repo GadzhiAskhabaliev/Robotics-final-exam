@@ -53,6 +53,22 @@ def _label(img, title, sub):
     return np.asarray(im)
 
 
+def _save_gif(dest, frames):
+    """One shared palette and no dither, so thin red arms do not flicker."""
+    images = [Image.fromarray(f) for f in frames]
+    palette = images[0].quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    quantized = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in images]
+    quantized[0].save(
+        dest,
+        save_all=True,
+        append_images=quantized[1:],
+        duration=50,
+        loop=0,
+        disposal=2,
+        optimize=False,
+    )
+
+
 def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
     sim = SimDelta()
     qs = []
@@ -64,8 +80,8 @@ def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
 
     renderer = mujoco.Renderer(sim.model, 480, 640)
     cam = mujoco.MjvCamera()
-    cam.lookat[:] = [0.0, 0.0, -0.07]
-    cam.distance = 0.48
+    cam.lookat[:] = [0.0, 0.0, -0.06]
+    cam.distance = 0.55
     cam.azimuth = azimuth
     cam.elevation = elevation
 
@@ -90,7 +106,7 @@ def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
         )
     renderer.close()
     dest = OUT / f"mujoco_{name}.gif"
-    imageio.mimsave(dest, frames, duration=0.04, loop=0)
+    _save_gif(dest, frames)
     view = OUT / f"mujoco_{name}_view.png"
     imageio.imwrite(view, frames[-1])
     print(f"{name}: max |EE error| {max(errs)*1000:.1f} mm  saved {dest}")
@@ -98,8 +114,8 @@ def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    run("triangle", triangle_2d(), elevation=-42, azimuth=140)
-    run("helix", helix_3d(), elevation=-18, azimuth=155)
+    run("triangle", triangle_2d(), elevation=-32, azimuth=50)
+    run("helix", helix_3d(), elevation=-32, azimuth=50)
 
 
 if __name__ == "__main__":

@@ -22,7 +22,8 @@
     <geom name="floor" type="plane" pos="0 0 -0.22" size="0.35 0.35 0.01" rgba="0.82 0.82 0.84 1"/>
     <geom name="paper" type="box" pos="0 0 -0.168" size="0.07 0.07 0.0015" rgba="0.97 0.96 0.92 1"/>
 
-    <geom name="base_plate" type="cylinder" pos="0 0 0" size="0.100 0.006" rgba="0.55 0.55 0.58 1"/>
+    <!-- Plate sits above the arm sweep so the red upper arms stay fully visible. -->
+    <geom name="base_plate" type="cylinder" pos="0 0 0.018" size="0.100 0.005" rgba="0.55 0.55 0.58 1"/>
 
     <!-- Platform center at the home pose (all theta = 0.7). Slides are offsets from here. -->
     <body name="platform" pos="0 0 -0.129035">
@@ -44,7 +45,7 @@
     <body name="upper1" pos="0.13446 0 0">
       <joint name="motor1" type="hinge" axis="0 -1 0" limited="true" range="0 1.5708" damping="0.15"/>
       <geom name="hub1" type="sphere" size="0.010" rgba="0.08 0.08 0.08 1"/>
-      <geom name="upper1_geom" type="capsule" fromto="0 0 0 -0.06 0 0" size="0.0055" rgba="0.75 0.15 0.12 1"/>
+      <geom name="upper1_geom" type="capsule" fromto="0 0 0 -0.06 0 0" size="0.009" rgba="0.95 0.08 0.05 1"/>
       <site name="elbow1" pos="-0.06 0 0"/>
     </body>
 
@@ -58,7 +59,7 @@
     <body name="upper2" pos="-0.06723 0.116446 0">
       <joint name="motor2" type="hinge" axis="0.866025 0.5 0" limited="true" range="0 1.5708" damping="0.15"/>
       <geom name="hub2" type="sphere" size="0.010" rgba="0.08 0.08 0.08 1"/>
-      <geom name="upper2_geom" type="capsule" fromto="0 0 0 0.03 -0.051962 0" size="0.0055" rgba="0.75 0.15 0.12 1"/>
+      <geom name="upper2_geom" type="capsule" fromto="0 0 0 0.03 -0.051962 0" size="0.009" rgba="0.95 0.08 0.05 1"/>
       <site name="elbow2" pos="0.03 -0.051962 0"/>
     </body>
 
@@ -72,7 +73,7 @@
     <body name="upper3" pos="-0.06723 -0.116446 0">
       <joint name="motor3" type="hinge" axis="-0.866025 0.5 0" limited="true" range="0 1.5708" damping="0.15"/>
       <geom name="hub3" type="sphere" size="0.010" rgba="0.08 0.08 0.08 1"/>
-      <geom name="upper3_geom" type="capsule" fromto="0 0 0 0.03 0.051962 0" size="0.0055" rgba="0.75 0.15 0.12 1"/>
+      <geom name="upper3_geom" type="capsule" fromto="0 0 0 0.03 0.051962 0" size="0.009" rgba="0.95 0.08 0.05 1"/>
       <site name="elbow3" pos="0.03 0.051962 0"/>
     </body>
 
