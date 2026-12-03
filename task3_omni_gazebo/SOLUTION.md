@@ -49,7 +49,7 @@ All in folder [`gazebo_gifs/`](gazebo_gifs/).
 
 ![gazebo snake live](gazebo_gifs/gazebo_snake_live.gif)
 
-### Odometry vs reference (from same runs)
+### Odometry vs reference (from the same runs)
 
 ![gazebo circle plot](frames/gazebo_circle.png)
 
@@ -60,10 +60,6 @@ All in folder [`gazebo_gifs/`](gazebo_gifs/).
 ```bash
 bash run_gazebo.sh rectangle   # or circle | snake
 ```
-
-## Offline path preview (optional)
-
-Not Gazebo — top-down matplotlib of the planned path: `frames/circle.gif`, `rectangle.gif`, `snake.gif`.
 
 ## Code
 
