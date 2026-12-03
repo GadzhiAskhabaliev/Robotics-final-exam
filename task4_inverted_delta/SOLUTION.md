@@ -21,13 +21,13 @@ The cloud is the platform position MuJoCo reaches on a joint grid (`sim_robot.py
 
 It is small: $L_1 = 60$ mm is short next to $r_a - r_c$.
 
-## 4.2 One 2D path
+## 4.2 One 2D path — circle
 
-Equilateral triangle inside that cloud. IK in `delta_model.py`, motion in MuJoCo.
+Planar circle inside that cloud. IK in `delta_model.py`, motion in MuJoCo.
 
-![triangle](frames/traj_2d_triangle.png)
+![circle](frames/traj_2d_circle.png)
 
-![triangle gif](frames/mujoco_triangle.gif)
+![circle gif](frames/mujoco_circle.gif)
 
 ## 4.3 One 3D path
 
@@ -45,4 +45,4 @@ python3 solve.py
 python3 animate_sim.py
 ```
 
-Open `model/delta_mech1.xml` (the robot) and `delta_model.py` (`forward`, `triangle_2d`, `helix_3d`).
+Open `model/delta_mech1.xml` (the robot) and `delta_model.py` (`forward`, `circle_2d`, `helix_3d`).

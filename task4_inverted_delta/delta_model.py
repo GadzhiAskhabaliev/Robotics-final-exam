@@ -125,30 +125,18 @@ def workspace_point_cloud(n_per_joint: int = 18) -> np.ndarray:
     return np.asarray(pts, float)
 
 
-def triangle_2d(n: int = 150, side: float = 0.006, z: float = -0.118) -> np.ndarray:
-    """One planar path inside Mechanism-1 workspace (exam 4.2)."""
-    R = side / math.sqrt(3.0)
-    verts = np.array(
-        [
-            [R, 0.0, z],
-            [-0.5 * R, 0.5 * R * math.sqrt(3.0), z],
-            [-0.5 * R, -0.5 * R * math.sqrt(3.0), z],
-        ]
-    )
-    per = n // 3
-    chunks = []
-    for a, b in zip(verts, np.roll(verts, -1, axis=0)):
-        t = np.linspace(0.0, 1.0, per, endpoint=False)[:, None]
-        chunks.append((1.0 - t) * a + t * b)
-    return np.vstack(chunks)
+def circle_2d(n: int = 160, radius: float = 0.008, z: float = -0.116) -> np.ndarray:
+    """Task 4.2 — planar circle inside the Mechanism-1 workspace."""
+    t = np.linspace(0.0, 2 * math.pi, n, endpoint=False)
+    return np.column_stack([radius * np.cos(t), radius * np.sin(t), np.full(n, z)])
 
 
 def helix_3d(
-    n: int = 140,
-    radius: float = 0.002,
-    z0: float = -0.119,
-    z1: float = -0.117,
-    turns: float = 1.0,
+    n: int = 160,
+    radius: float = 0.006,
+    z0: float = -0.123,
+    z1: float = -0.112,
+    turns: float = 1.5,
 ) -> np.ndarray:
     """One spatial path inside Mechanism-1 workspace (exam 4.3).
 

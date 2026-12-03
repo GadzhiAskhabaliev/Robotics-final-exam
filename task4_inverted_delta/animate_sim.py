@@ -10,7 +10,7 @@ import mujoco
 import numpy as np
 from PIL import Image, ImageDraw
 
-from delta_model import helix_3d, inverse, triangle_2d
+from delta_model import circle_2d, helix_3d, inverse
 from sim_robot import SimDelta
 
 ROOT = Path(__file__).resolve().parent
@@ -39,7 +39,7 @@ def _paint_trail(renderer, trail):
             np.array([0.0022, 0.5 * max(np.linalg.norm(b - a), 1e-4), 0.0]),
             0.5 * (a + b),
             _capsule_mat(a, b),
-            np.array([0.95, 0.12, 0.08, 1.0]),
+            np.array([1.0, 0.05, 0.02, 1.0]),
         )
         scn.ngeom += 1
 
@@ -56,7 +56,8 @@ def _label(img, title, sub):
 def _save_gif(dest, frames):
     """One shared palette and no dither, so thin red arms do not flicker."""
     images = [Image.fromarray(f) for f in frames]
-    palette = images[0].quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    # Palette from the last frame, where the red stroke is already drawn.
+    palette = images[-1].quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     quantized = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in images]
     quantized[0].save(
         dest,
@@ -80,8 +81,8 @@ def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
 
     renderer = mujoco.Renderer(sim.model, 480, 640)
     cam = mujoco.MjvCamera()
-    cam.lookat[:] = [0.0, 0.0, -0.06]
-    cam.distance = 0.55
+    cam.lookat[:] = [0.0, 0.0, -0.148]
+    cam.distance = 0.16
     cam.azimuth = azimuth
     cam.elevation = elevation
 
@@ -114,8 +115,8 @@ def run(name: str, path: np.ndarray, elevation: float, azimuth: float):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    run("triangle", triangle_2d(), elevation=-32, azimuth=50)
-    run("helix", helix_3d(), elevation=-32, azimuth=50)
+    run("circle", circle_2d(), elevation=-70, azimuth=40)
+    run("helix", helix_3d(), elevation=-42, azimuth=128)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from delta_model import L1, L2, RA, RC, helix_3d, triangle_2d, validate_path
+from delta_model import L1, L2, RA, RC, circle_2d, helix_3d, validate_path
 from sim_robot import SimDelta
 
 ROOT = Path(__file__).resolve().parent
@@ -30,8 +30,8 @@ def main():
     )
     np.save(FRAMES / "workspace_sim.npy", cloud)
 
-    path2d, path3d = triangle_2d(), helix_3d()
-    print("triangle IK", len(validate_path(path2d)), "helix IK", len(validate_path(path3d)))
+    path2d, path3d = circle_2d(), helix_3d()
+    print("circle IK", len(validate_path(path2d)), "helix IK", len(validate_path(path3d)))
 
     fig = plt.figure(figsize=(7, 6))
     ax = fig.add_subplot(111, projection="3d")
@@ -43,10 +43,10 @@ def main():
     fig = plt.figure(figsize=(7, 6))
     ax = fig.add_subplot(111, projection="3d")
     ax.scatter(cloud[:, 0], cloud[:, 1], cloud[:, 2], s=2, c="lightgray", alpha=0.35)
-    ax.plot(path2d[:, 0], path2d[:, 1], path2d[:, 2], "r-", lw=2, label="triangle")
-    ax.set_title("4.2 triangle inside the sim workspace")
+    ax.plot(path2d[:, 0], path2d[:, 1], path2d[:, 2], "r-", lw=2, label="circle")
+    ax.set_title("4.2 circle inside the sim workspace")
     ax.set_xlabel("x [m]"); ax.set_ylabel("y [m]"); ax.set_zlabel("z [m]"); ax.legend()
-    fig.tight_layout(); fig.savefig(FRAMES / "traj_2d_triangle.png", dpi=140); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FRAMES / "traj_2d_circle.png", dpi=140); plt.close(fig)
 
     fig = plt.figure(figsize=(7, 6))
     ax = fig.add_subplot(111, projection="3d")
