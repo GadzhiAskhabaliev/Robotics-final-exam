@@ -1,11 +1,9 @@
-# Delta robot — live MuJoCo GIFs (Task 4)
+# Delta live GIFs — same robot as workspace
 
-Closed-chain Delta model (FlexPicker-style) drawing exam paths in simulation.
+MuJoCo closed-chain model `../model/delta_closed.xml`.  
+Workspace cloud + these paths all come from `../delta_model.py`.
 
-| File | Path |
-|------|------|
-| `delta_circle_live.gif` | Task 4.2 — planar circle |
-| `delta_helix_live.gif` | Task 4.3 — 3D helix |
-
-Model: `../model/delta_closed.xml`  
-Regen: `python3 ../animate_sim.py`
+| File | Exam part |
+|------|-----------|
+| `delta_circle_live.gif` | 4.2 circle |
+| `delta_helix_live.gif` | 4.3 helix |
