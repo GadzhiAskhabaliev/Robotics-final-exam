@@ -28,51 +28,43 @@ Lecture numbers: $R = 0.027$ m, $l = 0.1719$ m.
 
 Check: $(V_x, V_y, \omega)=(1,\ 0,\ 0)$ → wheel rates $(32.075,\ 0,\ -32.075)$.
 
-Forward kinematics = inverse of that map. World velocity = rotate body twist by robot yaw $\theta$.
+## Gazebo (real simulator)
 
-## Offline preview (not Gazebo GUI)
+Closed-loop in **Gazebo Classic + ROS 2 Humble**: `/odom` → controller → `/cmd_vel`.  
+Model: `gazebo/models/omni_robot` (blue disk + red nose).
 
-GIFs below are a **top-down preview** of the same SDF body as in Gazebo (`gazebo/models/omni_robot`: blue disk + red nose), driven by the planned path.  
-They are **not** screen recordings of `gzclient`.
+### Live GUI recordings
 
-### Rectangle
+#### Circle (mean track err ≈ 3.2 cm)
 
-![rectangle animation](frames/rectangle.gif)
+![gazebo circle live](frames/gazebo_circle_live.gif)
 
-### Circle
+#### Rectangle (mean track err ≈ 2.6 cm)
 
-![circle animation](frames/circle.gif)
+![gazebo rectangle live](frames/gazebo_rectangle_live.gif)
 
-### Snake
+#### Snake (mean track err ≈ 3.7 cm)
 
-![snake animation](frames/snake.gif)
+![gazebo snake live](frames/gazebo_snake_live.gif)
 
-## Gazebo (real simulator run)
+### Odometry vs reference (from same runs)
 
-Live closed-loop tracking in Gazebo Classic + ROS 2:
+![gazebo circle plot](frames/gazebo_circle.png)
+
+![gazebo rectangle plot](frames/gazebo_rectangle.png)
+
+![gazebo snake plot](frames/gazebo_snake.png)
 
 ```bash
 bash run_gazebo.sh rectangle   # or circle | snake
 ```
 
-What was logged from **`/odom` in Gazebo** (ref vs odom, mean track error):
+## Offline path preview (optional)
 
-| Trajectory | mean error | plot |
-|------------|------------|------|
-| rectangle | ~3.2 cm | `frames/gazebo_rectangle.png` |
-| circle | ~3.5 cm | `frames/gazebo_circle.png` |
-| snake | ~3.8 cm | `frames/gazebo_snake.png` |
-
-![gazebo rectangle](frames/gazebo_rectangle.png)
-
-![gazebo circle](frames/gazebo_circle.png)
-
-![gazebo snake](frames/gazebo_snake.png)
-
-Model: `gazebo/models/omni_robot/model.sdf` · world: `gazebo/worlds/omni.world` · controller: `gazebo_run.py`
+Not Gazebo — top-down matplotlib of the planned path: `frames/circle.gif`, `rectangle.gif`, `snake.gif`.
 
 ## Code
 
 - `omni_kinematics.py` — IK / FK
-- `trajectories.py` — paths + offline preview GIFs
+- `trajectories.py` — paths + offline preview
 - `gazebo_run.py` / `run_gazebo.sh` — Gazebo closed-loop
