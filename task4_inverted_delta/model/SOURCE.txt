@@ -1,0 +1,1 @@
+MuJoCo closed-chain Delta model from https://github.com/frankzhangxinzhi/delta-robot-mujoco (inspired by ABB IRB 360 FlexPicker geometry; not an official ABB model).

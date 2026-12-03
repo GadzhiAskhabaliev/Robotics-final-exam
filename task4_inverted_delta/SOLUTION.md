@@ -32,11 +32,28 @@ Vertical **helix** (2 turns, $z$ from $\approx -0.10$ to $-0.12$ m), inside the 
 
 ![traj3d](frames/traj_3d_helix.png)
 
+## Live simulation (real closed-chain Delta)
+
+MuJoCo closed-chain Delta (FlexPicker-style, `model/delta_closed.xml`) tracks the same path types with IK + PD joint control. GIFs in [`delta_sim_gifs/`](delta_sim_gifs/).
+
+### Circle (4.2)
+
+![delta circle live](delta_sim_gifs/delta_circle_live.gif)
+
+### Helix (4.3)
+
+![delta helix live](delta_sim_gifs/delta_helix_live.gif)
+
+```bash
+python3 animate_sim.py   # needs mujoco, imageio, Pillow
+```
+
 ## Code
 
 ```bash
 cd task4_inverted_delta
 python3 solve.py
+python3 animate_sim.py
 ```
 
-`delta_fk.py` — FK / IK / cloud · `trajectories.py` — circle + helix · `solve.py` — plots
+`delta_fk.py` — FK / IK / cloud · `trajectories.py` — circle + helix · `solve.py` — plots · `animate_sim.py` + `model/` — MuJoCo live GIFs
