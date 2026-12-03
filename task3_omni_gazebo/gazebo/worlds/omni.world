@@ -8,5 +8,14 @@
       <max_step_size>0.004</max_step_size>
       <real_time_update_rate>250</real_time_update_rate>
     </physics>
+
+    <!-- Top-down camera so the whole path is visible -->
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0.5 -0.5 9 0 1.45 0</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
   </world>
 </sdf>

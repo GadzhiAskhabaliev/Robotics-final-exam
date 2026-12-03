@@ -1,0 +1,413 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="path_snake">
+    <static>true</static>
+    <link name="link">
+      <inertial><mass>0.01</mass>
+        <inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+
+      <visual name="p0">
+        <pose>0.0000 0.0000 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p1">
+        <pose>0.0802 0.1246 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p2">
+        <pose>0.1604 0.2414 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p3">
+        <pose>0.2406 0.3430 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p4">
+        <pose>0.3208 0.4228 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p5">
+        <pose>0.4010 0.4760 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p6">
+        <pose>0.4812 0.4991 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p7">
+        <pose>0.5614 0.4907 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p8">
+        <pose>0.6416 0.4513 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p9">
+        <pose>0.7218 0.3834 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p10">
+        <pose>0.8020 0.2913 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p11">
+        <pose>0.8822 0.1808 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p12">
+        <pose>0.9624 0.0589 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p13">
+        <pose>1.0426 -0.0667 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p14">
+        <pose>1.1228 -0.1882 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p15">
+        <pose>1.2030 -0.2977 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p16">
+        <pose>1.2832 -0.3884 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p17">
+        <pose>1.3634 -0.4547 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p18">
+        <pose>1.4436 -0.4922 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p19">
+        <pose>1.5238 -0.4986 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p20">
+        <pose>1.6040 -0.4735 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p21">
+        <pose>1.6842 -0.4186 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p22">
+        <pose>1.7644 -0.3372 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p23">
+        <pose>1.8446 -0.2345 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p24">
+        <pose>1.9248 -0.1170 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p25">
+        <pose>2.0050 0.0079 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p26">
+        <pose>2.0852 0.1323 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p27">
+        <pose>2.1654 0.2483 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p28">
+        <pose>2.2456 0.3486 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p29">
+        <pose>2.3258 0.4270 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p30">
+        <pose>2.4060 0.4784 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p31">
+        <pose>2.4862 0.4995 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p32">
+        <pose>2.5664 0.4892 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p33">
+        <pose>2.6466 0.4479 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p34">
+        <pose>2.7268 0.3783 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p35">
+        <pose>2.8070 0.2849 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p36">
+        <pose>2.8872 0.1735 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p37">
+        <pose>2.9674 0.0511 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p38">
+        <pose>3.0476 -0.0745 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p39">
+        <pose>3.1278 -0.1954 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p40">
+        <pose>3.2080 -0.3040 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p41">
+        <pose>3.2882 -0.3934 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p42">
+        <pose>3.3684 -0.4579 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p43">
+        <pose>3.4486 -0.4935 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p44">
+        <pose>3.5288 -0.4980 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p45">
+        <pose>3.6090 -0.4710 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p46">
+        <pose>3.6892 -0.4142 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p47">
+        <pose>3.7694 -0.3313 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p48">
+        <pose>3.8496 -0.2275 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+      <visual name="p49">
+        <pose>3.9298 -0.1093 0.03 0 0 0</pose>
+        <geometry><sphere><radius>0.04</radius></sphere></geometry>
+        <material>
+          <ambient>0.95 0.15 0.1 1</ambient>
+          <diffuse>0.95 0.15 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
